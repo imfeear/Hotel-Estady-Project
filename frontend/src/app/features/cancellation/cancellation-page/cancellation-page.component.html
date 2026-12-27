@@ -1,0 +1,47 @@
+<div class="cancellation-page">
+  <app-navbar></app-navbar>
+  <main class="cancellation-container">
+    <a routerLink="/history" class="back-link"><fa-icon [icon]="faArrowLeft"></fa-icon>Voltar para Minhas Viagens</a>
+    <h1>Cancelar reserva</h1>
+
+    @if (loading()) {
+      <div class="state"><fa-icon class="spinner" [icon]="faSpinner"></fa-icon>Carregando reserva...</div>
+    } @else if (!reservation()) {
+      <div class="state state--error"><fa-icon [icon]="faCircleExclamation"></fa-icon><p>{{ error() }}</p><button (click)="goToHistory()">Voltar ao histórico</button></div>
+    } @else if (reservation(); as item) {
+      @if (success()) {
+        <section class="success-card"><fa-icon [icon]="faCircleCheck"></fa-icon><h2>Reserva cancelada</h2><p>Seu cancelamento foi processado. A atualização já aparece em Minhas Viagens.</p><button (click)="goToHistory()">Ver minhas viagens</button></section>
+      } @else {
+        <div class="cancellation-grid">
+          <section class="cancellation-form">
+            <article class="policy-card" [class.policy-card--penalty]="!isFree()">
+              <fa-icon [icon]="isFree() ? faCircleCheck : faCircleExclamation"></fa-icon>
+              <div>
+                <strong>{{ isFree() ? 'Cancelamento gratuito' : 'Cancelamento fora do prazo gratuito' }}</strong>
+                <p>@if (isFree()) { Você está cancelando com {{ daysUntilCheckIn() }} dias de antecedência. Nenhuma multa será aplicada. } @else { Faltam {{ daysUntilCheckIn() }} dias ou menos para o check-in. Consulte a política da reserva antes de prosseguir. }</p>
+                <span>{{ isFree() ? 'Valor estimado do reembolso:' : 'Valor sujeito à política:' }} <b>{{ formatCurrency(item.finalCost) }}</b></span>
+              </div>
+            </article>
+
+            <label for="reason">Qual o motivo do cancelamento?</label>
+            <select id="reason" [(ngModel)]="reason">
+              <option value="">Selecione um motivo</option>
+              <option>Mudança de planos</option><option>Encontrei um preço melhor</option><option>Problema com a hospedagem</option><option>Não vou mais viajar</option><option>Reserva duplicada</option><option>Outro motivo</option>
+            </select>
+            <aside class="warning"><fa-icon [icon]="faTriangleExclamation"></fa-icon><span><strong>Esta ação não pode ser desfeita.</strong> Ao confirmar, sua reserva será cancelada permanentemente.</span></aside>
+            @if (error(); as message) { <div class="error-message" role="alert">{{ message }}</div> }
+            <div class="actions"><button class="secondary" (click)="goToHistory()">Voltar</button><button class="primary" [disabled]="!reason || !isFree() || item.status !== 'confirmed' || submitting()" (click)="confirmCancellation()">@if (submitting()) { <fa-icon class="spinner" [icon]="faSpinner"></fa-icon> Cancelando... } @else { Confirmar cancelamento }</button></div>
+          </section>
+
+          <aside class="reservation-summary">
+            @if (hotel(); as currentHotel) { <img [src]="currentHotel.imageUrl" [alt]="currentHotel.title" /><h2>{{ currentHotel.title }}</h2><p>{{ currentHotel.location }}</p> }
+            @else { <div class="image-placeholder"></div><h2>Sua hospedagem</h2> }
+            <div class="summary-grid"><span>Datas<strong>{{ formatDate(item.checkIn) }} – {{ formatDate(item.checkOut) }}</strong></span><span>Hóspedes<strong>{{ item.adultsCount }} adulto(s)</strong></span></div>
+            <div class="summary-total"><span>Total pago</span><strong>{{ formatCurrency(item.finalCost) }}</strong></div>
+          </aside>
+        </div>
+      }
+    }
+  </main>
+  <app-footer></app-footer>
+</div>

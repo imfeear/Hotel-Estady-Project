@@ -1,0 +1,102 @@
+<div class="account-page">
+  <app-navbar></app-navbar>
+  <main class="account-shell">
+    <aside class="account-sidebar">
+      <div class="account-person"><fa-icon [icon]="faCircleUser"></fa-icon><div><strong>{{ account()?.name || 'Sua conta' }}</strong><span>Membro desde {{ memberSince() }}</span></div></div>
+      <nav aria-label="Configurações da conta">
+        <a routerLink="/profile" [class.active]="mode() === 'profile'"><fa-icon [icon]="faUser"></fa-icon>Informações pessoais</a>
+        <a routerLink="/profile/security" [class.active]="mode() === 'security'"><fa-icon [icon]="faLock"></fa-icon>Login e segurança</a>
+        <a routerLink="/profile/payments" [class.active]="mode() === 'payments'"><fa-icon [icon]="faCreditCard"></fa-icon>Pagamentos</a>
+        <a routerLink="/profile/notifications" [class.active]="mode() === 'notifications'"><fa-icon [icon]="faBell"></fa-icon>Notificações</a>
+      </nav>
+    </aside>
+
+    <section class="account-content" aria-live="polite">
+      @if (message()) { <div class="account-toast"><fa-icon [icon]="faCheck"></fa-icon>{{ message() }}</div> }
+      @if (error()) { <div class="account-toast account-toast--error" role="alert">{{ error() }}<button type="button" aria-label="Fechar aviso" (click)="error.set(null)">×</button></div> }
+      @if (loading()) {
+        <div class="loading-state"><fa-icon [icon]="faSpinner" animation="spin"></fa-icon><span>Carregando sua conta...</span></div>
+      } @else {
+        @switch (mode()) {
+          @case ('profile') {
+            <header><h1>Informações pessoais</h1><p>Atualize seus dados e gerencie sua conta.</p></header>
+            <div class="profile-layout">
+              <form class="settings-list" #profileForm="ngForm" (ngSubmit)="saveProfile(profileForm.valid)">
+                <label><span>Nome completo</span><input name="displayName" [(ngModel)]="displayName" required maxlength="100" autocomplete="name" /></label>
+                <label><span>E-mail</span><input name="email" type="email" [(ngModel)]="email" required email autocomplete="email" /></label>
+                <label><span>Telefone</span><input name="phone" [(ngModel)]="phone" maxlength="30" autocomplete="tel" placeholder="(81) 99999-0000" /></label>
+                <label><span>Endereço</span><input name="address" [(ngModel)]="address" maxlength="180" autocomplete="street-address" placeholder="Cidade, estado, país" /></label>
+                <label class="bio-field"><span>Sobre você</span><textarea name="bio" rows="4" [(ngModel)]="bio" maxlength="500"></textarea><small>{{ bio.length }}/500</small></label>
+                <button class="primary-button" type="submit" [disabled]="saving()">{{ saving() ? 'Salvando...' : 'Salvar alterações' }}</button>
+              </form>
+              <aside class="verification-card"><fa-icon [icon]="faShieldHalved"></fa-icon><h2>Conta protegida</h2><p>Seus dados são protegidos e o acesso exige autenticação.</p><span><fa-icon [icon]="faCheck"></fa-icon> E-mail confirmado</span><span><fa-icon [icon]="faCheck"></fa-icon> Perfil ativo</span></aside>
+            </div>
+          }
+          @case ('security') {
+            <header><h1>Login e segurança</h1><p>Gerencie suas credenciais e proteja sua conta Jala Hotéis.</p></header>
+            <div class="settings-list">
+              <article><div><h2>Senha</h2><p>Use uma senha exclusiva com pelo menos 6 caracteres.</p></div><button type="button" (click)="openDialog('password')">Atualizar</button></article>
+              <article><div><h2>E-mail de acesso</h2><p>{{ email }}</p></div><span class="status status--success">Confirmado</span></article>
+              <article><div><h2>Verificação em duas etapas</h2><p>{{ twoFactorEnabled() ? 'Ativada para esta conta.' : 'Adicione uma camada extra de segurança ao entrar.' }}</p></div><button type="button" (click)="toggleTwoFactor()" [disabled]="saving()">{{ twoFactorEnabled() ? 'Desativar' : 'Ativar' }}</button></article>
+              <article><div><h2>Sessão atual</h2><p>Este dispositivo · sessão autenticada</p></div><span class="status">Ativa agora</span></article>
+              <article class="danger-row"><div><h2>Desativar conta</h2><p>Novos acessos serão bloqueados; seu histórico será preservado.</p></div><button type="button" (click)="openDialog('deactivate')"><fa-icon [icon]="faTrash"></fa-icon> Desativar</button></article>
+            </div>
+          }
+          @case ('payments') {
+            <header><h1>Pagamentos e recebimentos</h1><p>Gerencie seus métodos de pagamento e acompanhe transações.</p></header>
+            <section class="payment-section">
+              <div class="section-heading"><h2>Formas de pagamento</h2><button type="button" (click)="openDialog('card')">+ Adicionar novo</button></div>
+              @for (method of account()?.paymentMethods ?? []; track method.id) {
+                <article class="payment-card"><fa-icon [icon]="faCreditCard"></fa-icon><div><strong>{{ method.brand }} final {{ method.last4 }}</strong><span>Expira em {{ method.expiryMonth.toString().padStart(2, '0') }}/{{ method.expiryYear }}</span></div>@if (method.isDefault) { <span class="status status--success">Padrão</span> } @else { <button type="button" (click)="setDefault(method)">Definir padrão</button> }<button class="remove-button" type="button" (click)="removeCard(method)" aria-label="Remover cartão">Remover</button></article>
+              } @empty { <div class="empty-inline">Nenhuma forma de pagamento cadastrada.</div> }
+            </section>
+            <section class="payment-section">
+              <div class="section-heading"><h2>Forma de recebimento</h2></div>
+              @if (account()?.payoutAccount; as payoutAccount) { <article class="payment-card"><fa-icon [icon]="faCreditCard"></fa-icon><div><strong>{{ payoutAccount.bankName }}</strong><span>Conta {{ payoutAccount.accountType }} final {{ payoutAccount.last4 }}</span></div><button type="button" (click)="openDialog('payout')">Alterar</button></article> }
+              @else { <div class="payout-empty"><fa-icon [icon]="faCreditCard"></fa-icon><h3>Como você deseja receber?</h3><p>Adicione uma conta bancária para receber seus ganhos com segurança.</p><button class="primary-button" type="button" (click)="openDialog('payout')">Adicionar conta bancária</button></div> }
+            </section>
+            <section class="payment-section">
+              <div class="section-heading"><h2>Histórico de transações</h2><button type="button" (click)="exportCsv()">Exportar CSV</button></div>
+              <div class="transaction-table"><div class="table-head"><span>Data</span><span>Reserva</span><span>Status</span><span>Valor</span></div>@for (item of reservations(); track item._id) { <div><span>{{ formatDate(item.createdAt) }}</span><span>#{{ item._id.slice(-8).toUpperCase() }}</span><span class="status" [class.status--success]="item.status === 'confirmed' || item.status === 'finished'">{{ item.status }}</span><strong>{{ formatCurrency(item.finalCost) }}</strong></div> } @empty { <div class="table-empty">Nenhuma transação encontrada.</div> }</div>
+            </section>
+          }
+          @case ('notifications') {
+            <header><h1>Notificações</h1><p>Escolha como e quando quer receber novidades.</p></header>
+            <div class="settings-list toggles">
+              <label><div><h2>Atualizações de reservas</h2><p>Confirmações, alterações e lembretes da viagem.</p></div><input name="reservations" type="checkbox" [(ngModel)]="notifications.reservations" /></label>
+              <label><div><h2>Mensagens de anfitriões</h2><p>Novas mensagens relacionadas às suas estadias.</p></div><input name="messages" type="checkbox" [(ngModel)]="notifications.messages" /></label>
+              <label><div><h2>Ofertas e inspiração</h2><p>Destinos, descontos e novidades selecionadas para você.</p></div><input name="offers" type="checkbox" [(ngModel)]="notifications.offers" /></label>
+            </div>
+            <button class="primary-button" type="button" (click)="saveNotifications()" [disabled]="saving()">{{ saving() ? 'Salvando...' : 'Salvar preferências' }}</button>
+          }
+        }
+      }
+    </section>
+  </main>
+  <app-footer></app-footer>
+</div>
+
+@if (dialog()) {
+  <div class="modal-backdrop" (click)="closeDialog()">
+    <section class="account-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <button class="modal-close" type="button" aria-label="Fechar" (click)="closeDialog()">×</button>
+      @if (dialog() === 'password') {
+        <h2>Atualizar senha</h2><p>Confirme sua senha atual antes de escolher uma nova.</p>
+        <form #passwordForm="ngForm" (ngSubmit)="changePassword(passwordForm.valid)"><label>Senha atual<input name="currentPassword" type="password" [(ngModel)]="currentPassword" required autocomplete="current-password" /></label><label>Nova senha<input name="newPassword" type="password" [(ngModel)]="newPassword" required minlength="6" autocomplete="new-password" /></label><label>Confirmar nova senha<input name="confirmPassword" type="password" [(ngModel)]="confirmPassword" required minlength="6" autocomplete="new-password" /></label><button class="primary-button" [disabled]="saving()">Salvar nova senha</button></form>
+      }
+      @if (dialog() === 'card') {
+        <h2>Adicionar cartão</h2><p>Apenas a bandeira, os quatro últimos dígitos e a validade serão armazenados.</p>
+        <form #cardForm="ngForm" (ngSubmit)="addCard(cardForm.valid)"><label>Nome impresso no cartão<input name="holderName" [(ngModel)]="card.holderName" required maxlength="100" autocomplete="cc-name" /></label><label>Número do cartão<input name="cardNumber" [(ngModel)]="card.cardNumber" required minlength="13" maxlength="23" inputmode="numeric" autocomplete="cc-number" /></label><div class="form-row"><label>Mês<input name="expiryMonth" type="number" [(ngModel)]="card.expiryMonth" required min="1" max="12" autocomplete="cc-exp-month" /></label><label>Ano<input name="expiryYear" type="number" [(ngModel)]="card.expiryYear" required [min]="2026" max="2100" autocomplete="cc-exp-year" /></label><label>CVV<input name="securityCode" type="password" [(ngModel)]="card.securityCode" required minlength="3" maxlength="4" inputmode="numeric" autocomplete="cc-csc" /></label></div><button class="primary-button" [disabled]="saving()">Adicionar cartão</button></form>
+      }
+      @if (dialog() === 'payout') {
+        <h2>Conta bancária</h2><p>Cadastre a conta usada para seus recebimentos.</p>
+        <form #payoutForm="ngForm" (ngSubmit)="savePayout(payoutForm.valid)"><label>Banco<input name="bankName" [(ngModel)]="payout.bankName" required maxlength="100" /></label><label>Tipo de conta<select name="accountType" [(ngModel)]="payout.accountType"><option value="corrente">Conta corrente</option><option value="poupanca">Conta poupança</option></select></label><label>Número da conta<input name="accountNumber" [(ngModel)]="payout.accountNumber" required minlength="4" maxlength="20" pattern="[0-9]+" inputmode="numeric" /></label><button class="primary-button" [disabled]="saving()">Salvar conta</button></form>
+      }
+      @if (dialog() === 'deactivate') {
+        <h2>Desativar conta</h2><p>Essa ação bloqueará novos acessos. Digite sua senha para confirmar.</p>
+        <form #deactivateForm="ngForm" (ngSubmit)="deactivate(deactivateForm.valid)"><label>Senha<input name="deactivatePassword" type="password" [(ngModel)]="deactivatePassword" required autocomplete="current-password" /></label><button class="primary-button danger-button" [disabled]="saving()">Desativar minha conta</button></form>
+      }
+      @if (error()) { <div class="modal-error" role="alert">{{ error() }}</div> }
+    </section>
+  </div>
+}

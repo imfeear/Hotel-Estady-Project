@@ -1,0 +1,186 @@
+<div class="admin-layout">
+  <app-navbar></app-navbar>
+
+  <main class="admin-container">
+    <header class="admin-header">
+      <button class="btn-back" routerLink="/admin/hotels">
+        <fa-icon [icon]="faArrowLeft"></fa-icon> Voltar
+      </button>
+      <h1 class="admin-title">Cadastrar Novo Hotel</h1>
+    </header>
+
+    <form [formGroup]="hotelForm" (ngSubmit)="onSubmit()" class="admin-form">
+      <!-- Seção: Informações Básicas -->
+      <section class="form-section">
+        <h2 class="form-section__title">Informações Gerais</h2>
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Nome do Hotel</label>
+            <input type="text" formControlName="name" placeholder="Ex: Copacabana Palace" />
+          </div>
+          <div class="input-group">
+            <label>Selo — opcional</label>
+            <input type="text" formControlName="badge" placeholder="Ex: Novo, Popular" />
+          </div>
+          <div class="input-group full-width">
+            <label>Descrição</label>
+            <textarea
+              formControlName="description"
+              rows="3"
+              placeholder="Descreva as maravilhas deste lugar..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" formGroupName="host">
+        <h2 class="form-section__title">Anfitrião</h2>
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Nome do anfitrião</label>
+            <input type="text" formControlName="name" placeholder="Ex: Marina" />
+          </div>
+          <div class="input-group">
+            <label>URL da foto — opcional</label>
+            <input type="url" formControlName="avatarUrl" placeholder="https://..." />
+          </div>
+          <div class="input-group full-width">
+            <label>Sobre o anfitrião — opcional</label>
+            <textarea formControlName="bio" rows="3"></textarea>
+          </div>
+          <div class="input-group">
+            <label
+              ><input type="checkbox" formControlName="isSuperhost" /> Anfitrião de destaque</label
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Localização e Mídia -->
+      <section class="form-section">
+        <h2 class="form-section__title">Localização & Mídia</h2>
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Cidade</label>
+            <input type="text" formControlName="city" placeholder="Ex: Rio de Janeiro" />
+          </div>
+          <div class="input-group">
+            <label>País</label>
+            <input type="text" formControlName="country" placeholder="Ex: Brasil" />
+          </div>
+          <div class="input-group">
+            <label>Latitude</label>
+            <input type="number" step="any" formControlName="latitude" placeholder="-8.0631" />
+          </div>
+          <div class="input-group">
+            <label>Longitude</label>
+            <input type="number" step="any" formControlName="longitude" placeholder="-34.8711" />
+          </div>
+          <div class="input-group full-width">
+            <label>URL da Imagem</label>
+            <input
+              type="url"
+              formControlName="imageUrl"
+              placeholder="https://images.unsplash.com/..."
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Preços e Políticas -->
+      <section class="form-section">
+        <h2 class="form-section__title">Detalhes da Hospedagem</h2>
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Preço Base (Vitrine)</label>
+            <input type="number" formControlName="price" />
+          </div>
+          <div class="input-group">
+            <label>Avaliação (0 a 5)</label>
+            <input type="number" formControlName="rating" step="0.1" />
+          </div>
+          <div class="input-group">
+            <label>Período Padrão Disponível</label>
+            <input type="text" formControlName="dateRange" placeholder="Ex: 12 a 17 de nov." />
+          </div>
+          <div class="input-group full-width">
+            <label>Política de Cancelamento</label>
+            <input type="text" formControlName="cancellationPolicy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Quartos (FormArray) -->
+      <section class="form-section form-section--rooms" formArrayName="rooms">
+        <div class="rooms-header">
+          <h2 class="form-section__title">Quartos Disponíveis</h2>
+          <button type="button" class="btn-add" (click)="addRoom()">
+            <fa-icon [icon]="faPlus"></fa-icon> Adicionar Quarto
+          </button>
+        </div>
+
+        <div class="rooms-list">
+          @for (room of rooms.controls; track $index) {
+            <div class="room-card" [formGroupName]="$index">
+              <div class="room-card__header">
+                <h3>Quarto {{ $index + 1 }}</h3>
+                @if (rooms.length > 1) {
+                  <button
+                    type="button"
+                    class="btn-remove"
+                    (click)="removeRoom($index)"
+                    title="Remover Quarto"
+                  >
+                    <fa-icon [icon]="faTrash"></fa-icon>
+                  </button>
+                }
+              </div>
+
+              <div class="form-grid">
+                <div class="input-group">
+                  <label>Tipo do Quarto</label>
+                  <select formControlName="type">
+                    @for (roomType of roomTypes; track roomType.value) {
+                      <option [value]="roomType.value">{{ roomType.label }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="input-group full-width">
+                  <label>Nome do Quarto</label>
+                  <input type="text" formControlName="name" placeholder="Ex: Suíte Presidencial" />
+                </div>
+                <div class="input-group full-width">
+                  <label>Descrição</label>
+                  <input
+                    type="text"
+                    formControlName="description"
+                    placeholder="Ex: Vista para o mar com varanda privada."
+                  />
+                </div>
+                <div class="input-group">
+                  <label>Capacidade Adultos</label>
+                  <input type="number" formControlName="adultsCapacity" />
+                </div>
+                <div class="input-group">
+                  <label>Capacidade Crianças</label>
+                  <input type="number" formControlName="childrenCapacity" />
+                </div>
+                <div class="input-group">
+                  <label>Preço por Noite ($)</label>
+                  <input type="number" formControlName="price" />
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <div class="admin-actions">
+        <button type="submit" class="btn-submit" [disabled]="hotelForm.invalid || isSubmitting">
+          <fa-icon [icon]="faSave"></fa-icon>
+          {{ isSubmitting ? 'Salvando...' : 'Criar Hotel' }}
+        </button>
+      </div>
+    </form>
+  </main>
+</div>

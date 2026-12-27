@@ -1,0 +1,16 @@
+<section class="hotel-list" aria-label="Resultados de hotéis">
+  <div *ngIf="hotels.length > 0; else emptyState" class="hotel-list__grid">
+    <app-hotel-card
+      *ngFor="let hotel of hotels; trackBy: trackByHotelId"
+      class="hotel-list__item"
+      [hotel]="hotel"
+      [isFavorite]="isFavorite(hotel.id)"
+      (hotelSelected)="onHotelSelected($event)"
+      (favoriteToggled)="onFavoriteToggled($event)"
+    ></app-hotel-card>
+  </div>
+
+  <ng-template #emptyState>
+    <p class="hotel-list__empty">Nenhum hotel disponível.</p>
+  </ng-template>
+</section>

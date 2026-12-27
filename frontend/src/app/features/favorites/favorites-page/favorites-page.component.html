@@ -1,0 +1,65 @@
+<div class="favorites-page">
+  <app-navbar></app-navbar>
+
+  <main class="favorites-shell">
+    <header class="favorites-header">
+      <div>
+        <span class="eyebrow">Sua coleção</span>
+        <h1>Hotéis favoritos</h1>
+        <p>Guarde as hospedagens que chamaram sua atenção e compare quando quiser.</p>
+      </div>
+      @if (!loading() && !error() && hotels().length > 0) {
+        <div class="favorites-count">
+          <fa-icon [icon]="faHeart"></fa-icon>
+          <strong>{{ hotels().length }}</strong>
+          <span>{{ hotels().length === 1 ? 'hotel salvo' : 'hotéis salvos' }}</span>
+        </div>
+      }
+    </header>
+
+    @if (loading()) {
+      <section class="favorites-state" role="status">
+        <div class="state-icon state-icon--loading"><fa-icon [icon]="faHeart"></fa-icon></div>
+        <h2>Carregando seus favoritos...</h2>
+        <p>Estamos preparando sua coleção.</p>
+      </section>
+    } @else if (error()) {
+      <section class="favorites-state favorites-state--error" role="alert">
+        <div class="state-icon"><fa-icon [icon]="faRotateRight"></fa-icon></div>
+        <h2>Algo deu errado</h2>
+        <p>{{ error() }}</p>
+        <button type="button" (click)="loadFavorites()">Tentar novamente</button>
+      </section>
+    } @else if (hotels().length > 0) {
+      <section class="favorites-results" aria-labelledby="favorites-list-title">
+        <div class="section-heading">
+          <div>
+            <span>Salvos por você</span>
+            <h2 id="favorites-list-title">Sua próxima viagem pode estar aqui</h2>
+          </div>
+          <a routerLink="/search">Explorar mais hotéis <fa-icon [icon]="faArrowRight"></fa-icon></a>
+        </div>
+
+        <app-hotel-list
+          [hotels]="hotels()"
+          [favoriteHotelIds]="favoriteIds()"
+          (hotelSelected)="openHotel($event)"
+          (favoriteToggled)="removeFavorite($event)"
+        ></app-hotel-list>
+      </section>
+    } @else {
+      <section class="favorites-state">
+        <div class="state-icon"><fa-icon [icon]="faHeart"></fa-icon></div>
+        <h2>Você ainda não salvou nenhum hotel</h2>
+        <p>
+          Use o coração nos hotéis para montar uma lista com as hospedagens que você mais gostou.
+        </p>
+        <a class="primary-action" routerLink="/search">
+          Explorar hotéis <fa-icon [icon]="faArrowRight"></fa-icon>
+        </a>
+      </section>
+    }
+  </main>
+
+  <app-footer></app-footer>
+</div>

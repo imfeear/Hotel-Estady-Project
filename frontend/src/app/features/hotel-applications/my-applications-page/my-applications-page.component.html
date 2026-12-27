@@ -1,0 +1,77 @@
+<app-navbar></app-navbar>
+<main class="page">
+  <header>
+    <div>
+      <span>Área do anfitrião</span>
+      <h1>Solicitações de hotéis</h1>
+      <p>Acompanhe a análise das propriedades enviadas.</p>
+    </div>
+    <a class="primary" routerLink="/host/hotel/new"
+      ><fa-icon [icon]="faPlus"></fa-icon>Novo cadastro</a
+    >
+  </header>
+  <nav class="tabs">
+    <a class="active" routerLink="/hotel-applications">Minhas solicitações</a
+    ><a routerLink="/host/hotel/new">Cadastrar hotel</a>
+  </nav>
+
+  @if (loading()) {
+    <section class="state">
+      <span class="spinner"></span>
+      <p>Carregando...</p>
+    </section>
+  } @else if (error(); as message) {
+    <section class="state error">
+      <fa-icon [icon]="faCircleExclamation"></fa-icon>
+      <h2>Não foi possível carregar</h2>
+      <p>{{ message }}</p>
+      <button (click)="load()"><fa-icon [icon]="faRotateRight"></fa-icon>Tentar novamente</button>
+    </section>
+  } @else {
+    <section class="list">
+      @for (item of applications(); track item.id) {
+        <article class="card">
+          <img [src]="item.hotel.imageUrl" [alt]="'Foto de ' + item.hotel.name" />
+          <div>
+            <div class="top">
+              <span [class]="'status ' + item.status">
+                @if (item.status === 'pending') {
+                  <fa-icon [icon]="faClock"></fa-icon>
+                }
+                {{ label(item.status) }}</span
+              ><time>{{ item.createdAt | date: 'dd/MM/yyyy' }}</time>
+            </div>
+            <h2>{{ item.hotel.name }}</h2>
+            <p class="location">
+              <fa-icon [icon]="faLocationDot"></fa-icon>{{ item.hotel.city }},
+              {{ item.hotel.country }}
+            </p>
+            @if (item.status === 'pending') {
+              <p>A equipe Jala está conferindo as informações.</p>
+            }
+            @if (item.status === 'approved') {
+              <p>Seu hotel foi publicado.</p>
+              @if (item.hotelId) {
+                <a [routerLink]="['/hotel', item.hotelId]">Ver hotel publicado →</a>
+              }
+            }
+            @if (item.status === 'rejected') {
+              <p>A solicitação precisa de ajustes.</p>
+              <div class="note">
+                <strong>Motivo da equipe</strong>
+                <p>{{ item.rejectionReason }}</p>
+              </div>
+            }
+          </div>
+        </article>
+      } @empty {
+        <section class="state">
+          <fa-icon [icon]="faHotel"></fa-icon>
+          <h2>Nenhuma solicitação</h2>
+          <p>Cadastre uma propriedade para acompanhar o andamento aqui.</p>
+          <a class="primary" routerLink="/host/hotel/new">Cadastrar meu hotel</a>
+        </section>
+      }
+    </section>
+  }
+</main>

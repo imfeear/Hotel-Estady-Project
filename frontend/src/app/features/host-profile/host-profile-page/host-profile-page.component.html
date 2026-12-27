@@ -1,0 +1,126 @@
+<div class="host-profile-page">
+  <app-navbar></app-navbar>
+
+  <main class="host-profile-shell">
+    @if (error$ | async; as errorMessage) {
+      <section class="state-card" role="alert">
+        <h1>Perfil indisponível</h1>
+        <p>{{ errorMessage }}</p>
+        <a routerLink="/home">Voltar ao início</a>
+      </section>
+    } @else if (hotel$ | async; as hotel) {
+      <a class="back-link" [routerLink]="['/hotel', hotel.id]">
+        <fa-icon [icon]="faArrowLeft"></fa-icon>
+        Voltar para a hospedagem
+      </a>
+
+      @if (hotel.host; as host) {
+        <section class="profile-hero">
+          <div class="profile-identity">
+            @if (host.avatarUrl) {
+              <img [src]="host.avatarUrl" [alt]="'Foto de ' + host.name" />
+            } @else {
+              <div class="profile-avatar" aria-hidden="true">{{ initials(host.name) }}</div>
+            }
+
+            <div>
+              <span class="eyebrow">Perfil do anfitrião</span>
+              <h1>{{ host.name }}</h1>
+              @if (host.isSuperhost) {
+                <span class="superhost-badge">
+                  <fa-icon [icon]="faMedal"></fa-icon>
+                  Anfitrião de destaque
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="profile-facts">
+            <article>
+              <fa-icon [icon]="faStar"></fa-icon>
+              <strong>{{ hotel.rating }}</strong>
+              <span>Avaliação da hospedagem</span>
+            </article>
+            <article>
+              <fa-icon [icon]="faBed"></fa-icon>
+              <strong>{{ roomsCount(hotel) }}</strong>
+              <span>Quartos disponíveis</span>
+            </article>
+            <article>
+              <fa-icon [icon]="faUsers"></fa-icon>
+              <strong>{{ guestsCapacity(hotel) }}</strong>
+              <span>Capacidade de hóspedes</span>
+            </article>
+          </div>
+        </section>
+
+        <div class="profile-content">
+          <section class="about-card">
+            <span class="eyebrow">Sobre</span>
+            <h2>Conheça seu anfitrião</h2>
+            <p>
+              {{
+                host.bio ||
+                  host.name +
+                    ' é responsável por receber os hóspedes e cuidar da experiência nesta hospedagem.'
+              }}
+            </p>
+            <div class="host-detail">
+              <fa-icon [icon]="faLocationDot"></fa-icon>
+              <div>
+                <strong>Onde recebe hóspedes</strong>
+                <span>{{ hotel.location }}</span>
+              </div>
+            </div>
+            <div class="host-detail">
+              <fa-icon [icon]="faUsers"></fa-icon>
+              <div>
+                <strong>Capacidade da hospedagem</strong>
+                <span>Até {{ guestsCapacity(hotel) }} hóspedes nos quartos disponíveis</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="listing-section">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Hospedagem</span>
+                <h2>Onde você pode ficar</h2>
+              </div>
+            </div>
+
+            <article class="listing-card">
+              <img [src]="hotel.imageUrl" [alt]="hotel.title" />
+              <div class="listing-card__content">
+                <div class="listing-card__meta">
+                  <span>{{ hotel.city }}, {{ hotel.country }}</span>
+                  <span><fa-icon [icon]="faStar"></fa-icon> {{ hotel.rating }}</span>
+                </div>
+                <h3>{{ hotel.title }}</h3>
+                <p>{{ hotel.description }}</p>
+                <div class="listing-card__footer">
+                  <span
+                    >A partir de <strong>{{ formatCurrency(hotel.price) }}</strong> / noite</span
+                  >
+                  <a [routerLink]="['/hotel', hotel.id]">Ver hospedagem</a>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+      } @else {
+        <section class="state-card">
+          <h1>Anfitrião não informado</h1>
+          <p>Esta hospedagem ainda não possui um perfil público de anfitrião.</p>
+          <a [routerLink]="['/hotel', hotel.id]">Voltar para a hospedagem</a>
+        </section>
+      }
+    } @else {
+      <section class="state-card">
+        <p>Carregando perfil...</p>
+      </section>
+    }
+  </main>
+
+  <app-footer></app-footer>
+</div>

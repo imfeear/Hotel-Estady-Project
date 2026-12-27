@@ -1,0 +1,21 @@
+.promotion-badge {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+
+  /* Se for do tipo global (ex: Fim de Ano) */
+  &--global {
+    background-color: #0a192f; /* Azul Marinho do seu layout */
+  }
+
+  /* Se for do tipo local (ex: Verão Carioca) */
+  &--local {
+    background-color: #d4af37; /* Dourado do seu layout */
+  }
+}

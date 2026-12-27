@@ -1,0 +1,44 @@
+<div class="combinations-page">
+  <app-navbar></app-navbar>
+  <main class="combinations-container">
+    @if (loading()) {
+      <div class="page-state">Preparando as melhores combinações...</div>
+    } @else if (error(); as message) {
+      <div class="page-state page-state--error"><fa-icon [icon]="faCircleInfo"></fa-icon><h1>Não foi possível exibir as opções</h1><p>{{ message }}</p><a href="/home">Explorar hospedagens</a></div>
+    } @else if (hotel(); as currentHotel) {
+      <header class="combinations-heading">
+        <span>COMBINAÇÕES INTELIGENTES</span>
+        <h1>Para {{ guests() }} hóspedes em {{ currentHotel.location }}</h1>
+        <p>Encontramos {{ combinations().length }} opções que acomodam seu grupo com conforto.</p>
+      </header>
+
+      <section class="combination-grid" aria-label="Combinações de quartos disponíveis">
+        @for (option of combinations(); track option.label; let index = $index) {
+          <article class="combination-card" [class.combination-card--featured]="option.badge === 'popular'">
+            <div class="combination-card__media">
+              <img [src]="currentHotel.imageUrl" [alt]="option.label" />
+              @if (option.badge === 'popular') { <span class="badge badge--popular">Mais escolhida</span> }
+              @if (option.badge === 'economy') { <span class="badge badge--economy">Econômica</span> }
+            </div>
+            <div class="combination-card__body">
+              <span class="option-number">Opção {{ index + 1 }}</span>
+              <h2>{{ option.label }}</h2>
+              <p class="capacity"><fa-icon [icon]="faBed"></fa-icon>{{ option.rooms.length }} quarto(s)<span>·</span><fa-icon [icon]="faUsers"></fa-icon>até {{ option.capacity }} hóspedes</p>
+              <div class="room-list">
+                @for (room of option.rooms; track room.id) {
+                  <div><strong>{{ room.name }}</strong><span>{{ room.description }}</span><em>{{ formatCurrency(room.price) }}/noite</em></div>
+                }
+              </div>
+              <div class="rating"><fa-icon [icon]="faStar"></fa-icon> 4,9 · 124 avaliações</div>
+              <div class="price"><span><small>Total por noite</small><strong>{{ formatCurrency(option.nightlyPrice) }}</strong></span><span class="price__total"><small>Total de {{ nights() }} noites</small><strong>{{ formatCurrency(option.nightlyPrice * nights()) }}</strong></span></div>
+              <button type="button" (click)="selectCombination(option)">Selecionar</button>
+            </div>
+          </article>
+        }
+      </section>
+
+      <aside class="combination-tip"><fa-icon [icon]="faLightbulb"></fa-icon><p><strong>Dica:</strong> combinar quartos pode ser mais econômico que reservar uma única suíte para grupos grandes, além de oferecer mais privacidade.</p></aside>
+    }
+  </main>
+  <app-footer></app-footer>
+</div>

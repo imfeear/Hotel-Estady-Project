@@ -1,0 +1,250 @@
+.layout {
+  min-height: 100vh;
+  background: var(--page-background);
+}
+.page {
+  width: min(72rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 2.5rem 0 5rem;
+}
+.page > header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.page > header span {
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+}
+header p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+header b {
+  padding: 0.65rem 0.8rem;
+  border-radius: 999px;
+  color: #8a4b08;
+  background: #fff7d6;
+  font-size: 0.8rem;
+}
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin: 2rem 0 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.tabs a {
+  padding: 0.8rem 0;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+.tabs .active {
+  margin-bottom: -1px;
+  border-bottom: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+.tabs i {
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--color-primary);
+  font-size: 0.65rem;
+  font-style: normal;
+}
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  overflow: auto;
+}
+.filters button {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filters .active {
+  color: #fff;
+  background: var(--color-primary);
+}
+.list {
+  display: grid;
+  gap: 1rem;
+}
+.card {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: 18rem 1fr;
+  border: 1px solid var(--color-border);
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.card > img {
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  object-fit: cover;
+}
+.body {
+  padding: 1.5rem;
+}
+.body h2 {
+  margin: 0.8rem 0 0;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+}
+.top time,
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+.status {
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.pending {
+  color: #8a4b08;
+  background: #fff7d6;
+}
+.approved {
+  color: var(--color-success);
+  background: #e9f8f1;
+}
+.rejected {
+  color: var(--color-danger);
+  background: #fff0f2;
+}
+dl {
+  display: flex;
+  gap: 2rem;
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  background: var(--color-surface-subtle);
+}
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+dd {
+  margin: 0.1rem 0;
+  font-weight: 800;
+}
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.actions button,
+.reject button {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.approve {
+  border: 1px solid var(--color-success);
+  color: #fff;
+  background: var(--color-success);
+}
+.danger {
+  border: 1px solid #efb8c4;
+  color: var(--color-danger);
+  background: #fff5f6;
+}
+.ghost {
+  border: 1px solid var(--color-border);
+  background: #fff;
+}
+.reject,
+.note {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.7rem;
+  background: #fff5f6;
+}
+.reject {
+  display: grid;
+  gap: 0.5rem;
+}
+.reject textarea {
+  padding: 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+.reject small {
+  color: var(--color-danger);
+}
+.reject > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.note {
+  border-left: 3px solid var(--color-danger);
+}
+.note p {
+  margin: 0.2rem 0;
+}
+.alert,
+.empty {
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: #fff;
+}
+.alert {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-danger);
+}
+.alert button {
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+}
+.empty {
+  display: grid;
+  min-height: 17rem;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+}
+@media (max-width: 48rem) {
+  .page > header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .card {
+    grid-template-columns: 1fr;
+  }
+  .card > img {
+    height: 13rem;
+    min-height: 0;
+  }
+}
+@media (max-width: 32rem) {
+  .actions,
+  .reject > div {
+    flex-direction: column;
+  }
+  .actions button,
+  .reject button {
+    width: 100%;
+  }
+}

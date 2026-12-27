@@ -1,0 +1,462 @@
+<app-navbar></app-navbar>
+
+<main class="host-flow">
+  @if (isComplete()) {
+    <section class="success-card" aria-labelledby="success-title">
+      <div class="success-card__icon"><fa-icon [icon]="faCircleCheck"></fa-icon></div>
+      <span class="eyebrow">Solicitação enviada</span>
+      <h1 id="success-title">{{ hotelName }} está em análise</h1>
+      <p>
+        Nossa equipe vai conferir as informações antes da publicação. Acompanhe a decisão na aba
+        Solicitações de hotéis.
+      </p>
+      @if (applicationId(); as id) {
+        <div class="protocol">
+          <span>Protocolo</span>
+          <strong>{{ id }}</strong>
+        </div>
+      }
+      <div class="success-card__actions">
+        <a class="button button--primary" routerLink="/hotel-applications"
+          >Acompanhar solicitação</a
+        >
+        <a class="button button--secondary" routerLink="/home">Voltar para o início</a>
+      </div>
+    </section>
+  } @else {
+    <header class="flow-header">
+      <a routerLink="/home" class="exit-link">
+        <fa-icon [icon]="faArrowLeft"></fa-icon>
+        Voltar ao início
+      </a>
+      <div class="flow-header__copy">
+        <span class="eyebrow">Seja um anfitrião Jala</span>
+        <h1>Cadastre seu hotel</h1>
+        <p>Conte sobre sua propriedade. Leva apenas alguns minutos.</p>
+      </div>
+    </header>
+
+    <ol class="stepper" aria-label="Etapas do cadastro">
+      @for (item of steps; track item.number) {
+        <li
+          class="stepper__item"
+          [class.stepper__item--active]="item.number === step()"
+          [class.stepper__item--complete]="item.number < step()"
+        >
+          <button
+            type="button"
+            [disabled]="item.number >= step()"
+            (click)="goToStep(item.number)"
+            [attr.aria-current]="item.number === step() ? 'step' : null"
+          >
+            <span class="stepper__number">
+              @if (item.number < step()) {
+                <fa-icon [icon]="faCheck"></fa-icon>
+              } @else {
+                {{ item.number }}
+              }
+            </span>
+            <span>{{ item.label }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+
+    <form [formGroup]="hotelForm" (ngSubmit)="submit()" novalidate>
+      @if (serverError(); as error) {
+        <div class="form-alert" role="alert">{{ error }}</div>
+      }
+
+      <section class="flow-card">
+        @switch (step()) {
+          @case (1) {
+            <div class="section-heading">
+              <span class="section-heading__icon"><fa-icon [icon]="faHotel"></fa-icon></span>
+              <div>
+                <span class="eyebrow">Etapa 1 de 4</span>
+                <h2>Vamos conhecer seu hotel</h2>
+                <p>Essas informações serão a apresentação da sua propriedade para os viajantes.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hotel-name">Nome da propriedade</label>
+              <input
+                id="hotel-name"
+                type="text"
+                formControlName="name"
+                placeholder="Ex.: Pousada Maré Alta"
+                autocomplete="organization"
+              />
+              @if (isInvalid('name')) {
+                <small class="field__error">Informe um nome com pelo menos 3 caracteres.</small>
+              }
+            </div>
+
+            <fieldset class="field property-types">
+              <legend>Tipo de propriedade</legend>
+              <div class="choice-grid">
+                @for (category of categories; track category.value) {
+                  <label class="choice-card">
+                    <input type="radio" formControlName="category" [value]="category.value" />
+                    <span><fa-icon [icon]="faHotel"></fa-icon>{{ category.label }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="hotel-description">Descrição</label>
+                <span>{{ hotelForm.controls.description.value?.length || 0 }}/700</span>
+              </div>
+              <textarea
+                id="hotel-description"
+                formControlName="description"
+                rows="5"
+                maxlength="700"
+                placeholder="Conte o que torna a experiência especial, os principais serviços e o ambiente..."
+              ></textarea>
+              @if (isInvalid('description')) {
+                <small class="field__error"
+                  >Escreva uma descrição com pelo menos 40 caracteres.</small
+                >
+              }
+            </div>
+
+            <div formGroupName="host" class="two-columns">
+              <div class="field">
+                <label for="host-name">Nome do responsável</label>
+                <input id="host-name" type="text" formControlName="name" autocomplete="name" />
+                @if (isInvalid('host.name')) {
+                  <small class="field__error">Informe o nome do responsável.</small>
+                }
+              </div>
+              <div class="field">
+                <label for="host-bio">Apresentação do anfitrião <span>(opcional)</span></label>
+                <input
+                  id="host-bio"
+                  type="text"
+                  formControlName="bio"
+                  placeholder="Ex.: Recebendo hóspedes desde 2018"
+                />
+              </div>
+            </div>
+          }
+
+          @case (2) {
+            <div class="section-heading">
+              <span class="section-heading__icon"><fa-icon [icon]="faLocationDot"></fa-icon></span>
+              <div>
+                <span class="eyebrow">Etapa 2 de 4</span>
+                <h2>Onde fica e como ele é?</h2>
+                <p>Marque o endereço no mapa e escolha uma boa foto de capa.</p>
+              </div>
+            </div>
+
+            <div class="two-columns">
+              <div class="field">
+                <label for="city">Cidade</label>
+                <input id="city" type="text" formControlName="city" placeholder="Recife" />
+                @if (isInvalid('city')) {
+                  <small class="field__error">Informe a cidade.</small>
+                }
+              </div>
+              <div class="field">
+                <label for="country">País</label>
+                <input id="country" type="text" formControlName="country" />
+                @if (isInvalid('country')) {
+                  <small class="field__error">Informe o país.</small>
+                }
+              </div>
+            </div>
+
+            <fieldset class="field map-field">
+              <legend>Localização exata</legend>
+              <p class="field-hint">
+                Clique no mapa para posicionar o hotel. Depois, você pode arrastar o marcador para
+                ajustar o ponto.
+              </p>
+              <div
+                id="host-location-map"
+                class="location-map"
+                aria-label="Mapa para selecionar a localização"
+              ></div>
+              @if (mapError(); as error) {
+                <small class="field__error">{{ error }}</small>
+              } @else if (hasCoordinates) {
+                <div class="coordinates" aria-live="polite">
+                  <fa-icon [icon]="faLocationDot"></fa-icon>
+                  <span>
+                    Ponto selecionado:
+                    <strong>
+                      {{ hotelForm.controls.latitude.value }},
+                      {{ hotelForm.controls.longitude.value }}
+                    </strong>
+                  </span>
+                </div>
+              } @else if (isInvalid('latitude') || isInvalid('longitude')) {
+                <small class="field__error">Selecione a localização do hotel no mapa.</small>
+              }
+            </fieldset>
+
+            <fieldset class="field photo-field">
+              <legend>Foto de capa</legend>
+              @if (!imageUrl) {
+                <label class="upload-dropzone" for="hotel-photo">
+                  <fa-icon [icon]="faCloudArrowUp"></fa-icon>
+                  <strong>Escolher uma foto</strong>
+                  <span>JPEG, PNG ou WebP • máximo de 5 MB</span>
+                </label>
+              } @else {
+                <div class="image-preview" [class.image-preview--error]="imageLoadFailed()">
+                  @if (!imageLoadFailed()) {
+                    <img [src]="imageUrl" alt="Prévia da foto de capa" (error)="onImageError()" />
+                  } @else {
+                    <div>
+                      <fa-icon [icon]="faHotel"></fa-icon>
+                      <p>Não conseguimos exibir essa imagem. Escolha outro arquivo.</p>
+                    </div>
+                  }
+                  <div class="image-preview__actions">
+                    <label class="photo-action" for="hotel-photo">
+                      <fa-icon [icon]="faCloudArrowUp"></fa-icon>
+                      Trocar foto
+                    </label>
+                    <button
+                      type="button"
+                      class="photo-action photo-action--danger"
+                      (click)="removePhoto()"
+                    >
+                      <fa-icon [icon]="faTrash"></fa-icon>
+                      Remover
+                    </button>
+                  </div>
+                </div>
+                @if (selectedFileName(); as fileName) {
+                  <small class="selected-file">{{ fileName }}</small>
+                }
+              }
+
+              <input
+                id="hotel-photo"
+                class="visually-hidden-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onPhotoSelected($event)"
+              />
+              @if (uploadError(); as error) {
+                <small class="field__error">{{ error }}</small>
+              } @else if (isInvalid('imageUrl')) {
+                <small class="field__error">Escolha uma foto para continuar.</small>
+              }
+            </fieldset>
+          }
+
+          @case (3) {
+            <div class="section-heading">
+              <span class="section-heading__icon"><fa-icon [icon]="faBed"></fa-icon></span>
+              <div>
+                <span class="eyebrow">Etapa 3 de 4</span>
+                <h2>Quais acomodações estão disponíveis?</h2>
+                <p>Cadastre ao menos uma categoria de quarto. Você poderá adicionar mais depois.</p>
+              </div>
+            </div>
+
+            <div formArrayName="rooms" class="rooms">
+              @for (room of rooms.controls; track $index) {
+                <article class="room-card" [formGroupName]="$index">
+                  <header>
+                    <div>
+                      <span>ACOMODAÇÃO {{ $index + 1 }}</span>
+                      <h3>{{ room.get('name')?.value || 'Novo quarto' }}</h3>
+                    </div>
+                    @if (rooms.length > 1) {
+                      <button
+                        type="button"
+                        class="icon-action"
+                        (click)="removeRoom($index)"
+                        aria-label="Remover acomodação"
+                      >
+                        <fa-icon [icon]="faMinus"></fa-icon>
+                      </button>
+                    }
+                  </header>
+
+                  <div class="two-columns">
+                    <div class="field">
+                      <label [for]="'room-type-' + $index">Tipo</label>
+                      <select [id]="'room-type-' + $index" formControlName="type">
+                        <option value="standard">Standard</option>
+                        <option value="luxury">Luxo</option>
+                        <option value="suite">Suíte</option>
+                        <option value="family">Família</option>
+                        <option value="executive">Executivo</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label [for]="'room-name-' + $index">Nome da acomodação</label>
+                      <input [id]="'room-name-' + $index" type="text" formControlName="name" />
+                      @if (roomInvalid($index, 'name')) {
+                        <small class="field__error">Informe o nome da acomodação.</small>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label [for]="'room-description-' + $index">Descrição</label>
+                    <input
+                      [id]="'room-description-' + $index"
+                      type="text"
+                      formControlName="description"
+                      placeholder="Ex.: Quarto amplo com varanda e vista para o mar"
+                    />
+                    @if (roomInvalid($index, 'description')) {
+                      <small class="field__error"
+                        >Descreva a acomodação em pelo menos 15 caracteres.</small
+                      >
+                    }
+                  </div>
+
+                  <div class="three-columns">
+                    <div class="field">
+                      <label [for]="'adults-' + $index">Adultos</label>
+                      <input
+                        [id]="'adults-' + $index"
+                        type="number"
+                        min="1"
+                        formControlName="adultsCapacity"
+                      />
+                    </div>
+                    <div class="field">
+                      <label [for]="'children-' + $index">Crianças</label>
+                      <input
+                        [id]="'children-' + $index"
+                        type="number"
+                        min="0"
+                        formControlName="childrenCapacity"
+                      />
+                    </div>
+                    <div class="field">
+                      <label [for]="'price-' + $index">Diária (R$)</label>
+                      <input
+                        [id]="'price-' + $index"
+                        type="number"
+                        min="1"
+                        formControlName="price"
+                        placeholder="350"
+                      />
+                      @if (roomInvalid($index, 'price')) {
+                        <small class="field__error">Informe o valor da diária.</small>
+                      }
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+
+            <button type="button" class="add-room" (click)="addRoom()">
+              <fa-icon [icon]="faPlus"></fa-icon>
+              Adicionar outra acomodação
+            </button>
+
+            <div class="field policy-field">
+              <label for="cancellation-policy">Política de cancelamento</label>
+              <textarea
+                id="cancellation-policy"
+                rows="3"
+                formControlName="cancellationPolicy"
+              ></textarea>
+            </div>
+          }
+
+          @case (4) {
+            <div class="section-heading">
+              <span class="section-heading__icon"><fa-icon [icon]="faShieldHalved"></fa-icon></span>
+              <div>
+                <span class="eyebrow">Etapa 4 de 4</span>
+                <h2>Revise antes de enviar</h2>
+                <p>Seu anúncio só será publicado após a análise da equipe Jala.</p>
+              </div>
+            </div>
+
+            <article class="review-card">
+              <div class="review-card__image">
+                @if (imageUrl && !imageLoadFailed()) {
+                  <img [src]="imageUrl" alt="" (error)="onImageError()" />
+                } @else {
+                  <fa-icon [icon]="faHotel"></fa-icon>
+                }
+              </div>
+              <div class="review-card__content">
+                <span>{{ hotelForm.controls.category.value }}</span>
+                <h3>{{ hotelName }}</h3>
+                <p>
+                  <fa-icon [icon]="faLocationDot"></fa-icon>
+                  {{ hotelForm.controls.city.value }}, {{ hotelForm.controls.country.value }}
+                </p>
+                <div class="review-card__facts">
+                  <span
+                    ><strong>{{ rooms.length }}</strong> tipo(s) de acomodação</span
+                  >
+                  <span>
+                    Diárias a partir de
+                    <strong>R$ {{ rooms.at(0).get('price')?.value }}</strong>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <div class="review-details">
+              <div>
+                <span>Responsável</span>
+                <strong>{{ hotelForm.get('host.name')?.value }}</strong>
+              </div>
+              <div>
+                <span>Política de cancelamento</span>
+                <strong>{{ hotelForm.controls.cancellationPolicy.value }}</strong>
+              </div>
+            </div>
+
+            <label class="confirmation">
+              <input type="checkbox" formControlName="confirmed" />
+              <span
+                >Confirmo que as informações são verdadeiras e que tenho autorização para cadastrar
+                esta propriedade.</span
+              >
+            </label>
+          }
+        }
+      </section>
+
+      <footer class="flow-actions">
+        @if (step() > 1) {
+          <button type="button" class="button button--secondary" (click)="previousStep()">
+            <fa-icon [icon]="faArrowLeft"></fa-icon>
+            Voltar
+          </button>
+        } @else {
+          <span></span>
+        }
+
+        @if (step() < 4) {
+          <button type="button" class="button button--primary" (click)="nextStep()">
+            Continuar
+            <fa-icon [icon]="faArrowRight"></fa-icon>
+          </button>
+        } @else {
+          <button
+            type="submit"
+            class="button button--primary"
+            [disabled]="isSubmitting() || hotelForm.controls.confirmed.invalid"
+          >
+            {{ isSubmitting() ? 'Enviando...' : 'Enviar para análise' }}
+            @if (!isSubmitting()) {
+              <fa-icon [icon]="faArrowRight"></fa-icon>
+            }
+          </button>
+        }
+      </footer>
+    </form>
+  }
+</main>

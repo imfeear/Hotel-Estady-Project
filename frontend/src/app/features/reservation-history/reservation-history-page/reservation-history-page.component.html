@@ -1,0 +1,198 @@
+<div class="history-page">
+  <app-navbar></app-navbar>
+
+  <main class="history-container">
+    <header class="history-heading">
+      <span>MINHAS VIAGENS</span>
+      <h1>Histórico de Reservas</h1>
+      <p>Consulte suas reservas confirmadas e canceladas.</p>
+    </header>
+
+    @if (successMessage(); as message) {
+      <div class="feedback feedback--success" role="status">
+        <fa-icon [icon]="faCircleCheck"></fa-icon>
+        <span>{{ message }}</span>
+      </div>
+    }
+
+    @if (actionError(); as errorMessage) {
+      <div class="feedback feedback--error" role="alert">
+        <fa-icon [icon]="faTriangleExclamation"></fa-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
+
+    @if (isLoading()) {
+      <section class="state-card">
+        <fa-icon class="spinner" [icon]="faSpinner"></fa-icon>
+        <h2>Carregando suas reservas...</h2>
+      </section>
+    } @else if (loadError(); as errorMessage) {
+      <section class="state-card">
+        <fa-icon class="state-card__error-icon" [icon]="faTriangleExclamation"></fa-icon>
+        <h2>Não foi possível carregar o histórico</h2>
+        <p>{{ errorMessage }}</p>
+        <button type="button" class="primary-button" (click)="loadHistory()">
+          Tentar novamente
+        </button>
+      </section>
+    } @else if (reservations().length === 0) {
+      <section class="state-card">
+        <fa-icon [icon]="faCalendarDays"></fa-icon>
+        <h2>Você ainda não possui reservas</h2>
+        <p>Suas próximas reservas aparecerão aqui.</p>
+      </section>
+    } @else {
+      <section class="reservation-list">
+        @for (reservation of reservations(); track reservation._id) {
+          <article class="reservation-card">
+            <header class="reservation-card__header">
+              <div>
+                <span class="reservation-code">CÓDIGO DA RESERVA</span>
+                <strong>{{ confirmationCode(reservation._id) }}</strong>
+              </div>
+
+              <!--  Adicionado estilos para in_progress e finished -->
+              <span
+                class="status-badge"
+                [class.status-badge--confirmed]="reservation.status === 'confirmed'"
+                [class.status-badge--cancelled]="reservation.status === 'cancelled'"
+                [class.status-badge--pending]="reservation.status === 'pending'"
+                [class.status-badge--in-progress]="reservation.status === 'in_progress'"
+                [class.status-badge--finished]="reservation.status === 'finished'"
+              >
+                @if (
+                  reservation.status === 'confirmed' ||
+                  reservation.status === 'in_progress' ||
+                  reservation.status === 'finished'
+                ) {
+                  <fa-icon [icon]="faCircleCheck"></fa-icon>
+                } @else if (reservation.status === 'cancelled') {
+                  <fa-icon [icon]="faCircleXmark"></fa-icon>
+                }
+                {{ statusLabel(reservation) }}
+              </span>
+            </header>
+
+            <div class="reservation-details">
+              <div class="detail-item">
+                <fa-icon [icon]="faCalendarDays"></fa-icon>
+                <div>
+                  <span>Entrada e saída</span>
+                  <strong>
+                    {{ formatDate(reservation.checkIn) }} —
+                    {{ formatDate(reservation.checkOut) }}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <fa-icon [icon]="faUsers"></fa-icon>
+                <div>
+                  <span>Hóspedes</span>
+                  <strong>
+                    {{ reservation.adultsCount }} adulto(s)
+                    @if (reservation.childrenUnder5Count > 0) {
+                      · {{ reservation.childrenUnder5Count }} criança(s)
+                    }
+                  </strong>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <fa-icon [icon]="faBed"></fa-icon>
+                <div>
+                  <span>Quartos</span>
+                  <strong>{{ reservation.roomIds.length }} quarto(s)</strong>
+                </div>
+              </div>
+
+              <div class="detail-item detail-item--price">
+                <span>Total</span>
+                <strong>{{ formatCurrency(reservation.finalCost) }}</strong>
+              </div>
+            </div>
+
+            <!--  Ajustado o footer para renderizar a hora do checkin -->
+            <footer
+              class="reservation-card__footer"
+              [style.flex-direction]="
+                reservation.status === 'in_progress' || reservation.status === 'finished'
+                  ? 'column'
+                  : 'row'
+              "
+              [style.align-items]="
+                reservation.status === 'in_progress' || reservation.status === 'finished'
+                  ? 'stretch'
+                  : 'center'
+              "
+              [style.gap.px]="
+                reservation.status === 'in_progress' || reservation.status === 'finished' ? 10 : 24
+              "
+            >
+              <div class="reservation-card__main-row">
+                <p
+                  class="cancellation-policy"
+                  [class.cancellation-policy--available]="canCancel(reservation)"
+                  [class.cancellation-policy--blocked]="!canCancel(reservation)"
+                >
+                  {{ cancellationPolicyMessage(reservation) }}
+                </p>
+                <div class="reservation-actions">
+                  @if (reservation.status === 'confirmed') {
+                    <button
+                      type="button"
+                      class="cancel-button"
+                      [disabled]="!canCancel(reservation)"
+                      [attr.title]="cancellationPolicyMessage(reservation)"
+                      (click)="requestCancellation(reservation)"
+                    >
+                      Cancelar reserva
+                    </button>
+                  } @else if (reservation.cancelledAt) {
+                    <small>Cancelada em {{ formatDate(reservation.cancelledAt) }}</small>
+                  }
+                </div>
+                <a class="details-button" [routerLink]="['/history', reservation._id]">
+                  Ver detalhes
+                </a>
+              </div>
+
+              <!-- Informações exatas de horário de entrada e saída -->
+              @if (reservation.status === 'in_progress' || reservation.status === 'finished') {
+                <div
+                  class="actual-times"
+                  style="
+                    font-size: 0.85rem;
+                    color: #52525b;
+                    border-top: 1px solid #f1e8ea;
+                    padding-top: 10px;
+                    display: flex;
+                    gap: 2rem;
+                  "
+                >
+                  @if (reservation.actualCheckInAt) {
+                    <p style="margin: 0">
+                      <fa-icon [icon]="faClock" style="margin-right: 5px; color: #0c528a"></fa-icon
+                      ><strong>Entrada registrada:</strong>
+                      {{ formatDateTime(reservation.actualCheckInAt) }}
+                    </p>
+                  }
+                  @if (reservation.actualCheckOutAt) {
+                    <p style="margin: 0">
+                      <fa-icon [icon]="faClock" style="margin-right: 5px; color: #3f3f46"></fa-icon
+                      ><strong>Saída registrada:</strong>
+                      {{ formatDateTime(reservation.actualCheckOutAt) }}
+                    </p>
+                  }
+                </div>
+              }
+            </footer>
+          </article>
+        }
+      </section>
+    }
+  </main>
+
+  <app-footer></app-footer>
+</div>

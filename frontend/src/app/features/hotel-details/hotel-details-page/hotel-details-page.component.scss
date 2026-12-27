@@ -1,0 +1,511 @@
+.details-layout {
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+.details-container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 1.5rem var(--content-padding) 4rem;
+}
+
+.details-header {
+  margin-bottom: 1.5rem;
+
+  &__title {
+    font-size: clamp(1.5rem, 7vw, 1.8rem);
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.5rem;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    font-size: 0.95rem;
+    color: #222;
+    font-weight: 500;
+  }
+
+  &__reviews {
+    text-decoration: underline;
+    margin-right: 0.5rem;
+  }
+  &__superhost {
+    color: #71717a;
+    margin-right: 0.5rem;
+  }
+  &__location {
+    text-decoration: underline;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+.details-btn {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  &--outline {
+    border: 1px solid #222;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+  }
+  &--link {
+    padding: 0;
+    margin-top: 1rem;
+  }
+
+  &--favorite-active {
+    color: var(--color-primary);
+  }
+}
+
+/* Galeria do Figma */
+.details-gallery {
+  display: block;
+  gap: 0.5rem;
+  height: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 3rem;
+  position: relative;
+
+  &__main {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    cursor: pointer;
+    &:hover {
+      filter: brightness(0.9);
+    }
+  }
+
+  &__grid {
+    display: none;
+  }
+
+  &__sub {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    &:hover {
+      filter: brightness(0.9);
+    }
+    &--tr {
+      border-top-right-radius: 12px;
+    }
+    &--br {
+      border-bottom-right-radius: 12px;
+    }
+  }
+
+  &__show-all-btn {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: white;
+    border: 1px solid #222;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Duas Colunas */
+.details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.details-info {
+  flex: 2;
+
+  &__host {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ebebeb;
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+    p {
+      color: #222;
+    }
+  }
+
+  &__host-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--color-primary);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+
+  &__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 56px;
+
+    &--empty {
+      display: grid;
+      place-items: center;
+      background: #e4e4e7;
+      color: #71717a;
+    }
+  }
+
+  &__highlights {
+    padding: 2rem 0;
+    border-bottom: 1px solid #ebebeb;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .highlight-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    .highlight-icon {
+      font-size: 1.5rem;
+      color: #222;
+    }
+    h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    p {
+      color: #71717a;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+  }
+
+  &__description {
+    padding: 2rem 0;
+    border-bottom: 1px solid #ebebeb;
+    color: #222;
+    line-height: 1.6;
+  }
+
+  &__amenities {
+    padding: 2rem 0;
+    h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .amenity {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #222;
+      font-size: 1rem;
+    }
+  }
+}
+
+.details-info__rooms {
+  padding: 2rem 0;
+  border-bottom: 1px solid #ebebeb;
+
+  h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+    color: #222;
+  }
+
+  &-subtitle {
+    color: #71717a;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.details-info__rooms-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.combination-link {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  color: var(--color-primary);
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.promotions-panel {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid #9bd8b5;
+  border-radius: 12px;
+  color: #08683f;
+  background: #e9f8ef;
+  font-size: 0.8rem;
+}
+
+.promotions-panel strong {
+  color: #075d39;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+}
+.promotions-panel span {
+  display: flex;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+@media (max-width: 39.99rem) {
+  .details-info__rooms-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.room-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: white;
+  position: relative;
+
+  &__checkbox {
+    padding-top: 0.2rem;
+    input[type='checkbox'] {
+      width: 1.2rem;
+      height: 1.2rem;
+      accent-color: #8c0e2c;
+      cursor: pointer;
+    }
+  }
+
+  &__content {
+    flex: 1 1 calc(100% - 2.5rem);
+    min-width: 0;
+  }
+
+  &__badge-suggested {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.6rem;
+    background-color: #8c0e2c;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.3rem;
+  }
+
+  &__desc {
+    font-size: 0.9rem;
+    color: #71717a;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+    color: #52525b;
+    font-weight: 500;
+  }
+
+  &__price {
+    width: 100%;
+    font-size: 0.9rem;
+    color: #71717a;
+    text-align: right;
+    white-space: nowrap;
+
+    strong {
+      font-size: 1.1rem;
+      color: #222;
+      font-weight: 700;
+    }
+  }
+
+  &--suggested {
+    border-color: #8c0e2c;
+    background-color: #fffafb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(140, 14, 44, 0.08);
+  }
+  /* Estado Selecionado que a Pessoa 3 vai ativar */
+  &--selected {
+    border-color: #8c0e2c;
+    background-color: #fff1f2;
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+.details-sidebar {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative; // Para o sticky funcionar no filho
+}
+
+@media (min-width: 40rem) {
+  .details-container {
+    padding-inline: 1.5rem;
+  }
+
+  .details-header__meta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .details-gallery {
+    display: flex;
+    height: 340px;
+
+    &__main {
+      width: 50%;
+      aspect-ratio: auto;
+    }
+    &__grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.5rem;
+      position: relative;
+    }
+  }
+
+  .details-info__amenities .amenities-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .room-card {
+    flex-wrap: nowrap;
+    &__content {
+      flex-basis: auto;
+    }
+    &__meta {
+      flex-direction: row;
+    }
+    &__price {
+      width: auto;
+    }
+  }
+}
+
+@media (min-width: 64rem) {
+  .details-container {
+    padding: 1.5rem 2rem 4rem;
+  }
+  .details-gallery {
+    height: 400px;
+  }
+  .details-content {
+    flex-direction: row;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+  .details-info {
+    flex: 2 1 0;
+    min-width: 0;
+  }
+  .details-sidebar {
+    flex: 1 1 0;
+  }
+}
+
+.details-loading,
+.details-error {
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.2rem;
+}
+.details-error {
+  color: #e61e4d;
+}
+
+/* Estilos para a Lógica dos Quartos */
+.room-card {
+  /* Estado Sugerido (Lógica Dinâmica) */
+  &--suggested {
+    border-color: #d4af37; /* Dourado */
+    background-color: #faf9f0;
+  }
+
+  &__badge-suggested {
+    background: #d4af37;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  /* Estado Selecionado (Prioridade visual sobre o sugerido) */
+  &--selected {
+    border-color: #8c0e2c;
+    background-color: #fff1f2;
+    /* Ao selecionar, o card sugerido perde o brilho dourado e adota a marca de "Feito" */
+  }
+}

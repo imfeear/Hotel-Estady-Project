@@ -1,0 +1,102 @@
+<header class="navbar">
+  <a class="navbar__logo" routerLink="/home" aria-label="Jala Hotéis — página inicial">
+    <fa-icon class="navbar__logo-icon" [icon]="faCompass"></fa-icon>
+    <span class="navbar__logo-text">Jala Hotéis</span>
+  </a>
+
+  <nav class="navbar__links" aria-label="Navegação principal">
+    <a routerLink="/home">Descobrir</a>
+    <a routerLink="/history">Viagens</a>
+    <a routerLink="/search">Hotéis</a>
+    <a routerLink="/favorites">Favoritos</a>
+  </nav>
+
+  <div class="navbar__user-actions">
+    <a class="navbar__host-link" routerLink="/host/hotel/new">Cadastre seu hotel</a>
+
+    @if (!isAuthenticated()) {
+      <nav class="navbar__guest-actions" aria-label="Acesso à conta">
+        <a routerLink="/login" class="navbar__auth-button navbar__auth-button--login">Entrar</a>
+        <a routerLink="/register" class="navbar__auth-button navbar__auth-button--register"
+          >Cadastre-se</a
+        >
+      </nav>
+    }
+
+    @if (isAuthenticated()) {
+      <div class="navbar__user-menu-wrapper">
+        <button
+          type="button"
+          class="navbar__user-menu"
+          [attr.aria-label]="isMenuOpen ? 'Fechar menu' : 'Abrir menu'"
+          aria-controls="navbar-dropdown"
+          [attr.aria-expanded]="isMenuOpen"
+          (click)="toggleMenu()"
+        >
+          <fa-icon class="navbar__menu-icon" [icon]="faBars"></fa-icon>
+          <fa-icon class="navbar__avatar-icon" [icon]="faUserCircle"></fa-icon>
+        </button>
+
+        @if (isMenuOpen) {
+          <nav id="navbar-dropdown" class="navbar__dropdown-menu" aria-label="Navegação da conta">
+            <a
+              routerLink="/home"
+              class="navbar__dropdown-item navbar__dropdown-item--mobile"
+              (click)="closeMenu()"
+            >
+              <fa-icon [icon]="faHome"></fa-icon> Início
+            </a>
+            <a
+              routerLink="/host/hotel/new"
+              class="navbar__dropdown-item navbar__dropdown-item--mobile"
+              (click)="closeMenu()"
+            >
+              <fa-icon [icon]="faHouseUser"></fa-icon> Cadastre seu hotel
+            </a>
+            <a routerLink="/hotel-applications" class="navbar__dropdown-item" (click)="closeMenu()">
+              <fa-icon [icon]="faClipboardList"></fa-icon> Solicitações de hotéis
+            </a>
+            <a routerLink="/profile" class="navbar__dropdown-item" (click)="closeMenu()">
+              <fa-icon [icon]="faUser"></fa-icon> Perfil
+            </a>
+            <a routerLink="/favorites" class="navbar__dropdown-item" (click)="closeMenu()">
+              <fa-icon [icon]="faHeart"></fa-icon> Favoritos
+            </a>
+            <a routerLink="/profile/security" class="navbar__dropdown-item" (click)="closeMenu()">
+              <fa-icon [icon]="faLock"></fa-icon> Login e segurança
+            </a>
+            <a routerLink="/profile/payments" class="navbar__dropdown-item" (click)="closeMenu()">
+              <fa-icon [icon]="faCreditCard"></fa-icon> Pagamentos
+            </a>
+            <button type="button" class="navbar__dropdown-item" (click)="navigateTo('/history')">
+              <fa-icon [icon]="faSuitcaseRolling"></fa-icon> Minhas viagens
+            </button>
+
+            @if (isAdmin()) {
+              <div class="navbar__dropdown-divider"></div>
+              <button
+                type="button"
+                class="navbar__dropdown-item navbar__dropdown-item--admin"
+                (click)="navigateTo('/admin/hotel-applications')"
+              >
+                <fa-icon [icon]="faClipboardList"></fa-icon> Analisar solicitações
+              </button>
+              <button
+                type="button"
+                class="navbar__dropdown-item navbar__dropdown-item--admin"
+                (click)="navigateTo('/admin/hotels')"
+              >
+                <fa-icon [icon]="faGaugeHigh"></fa-icon> Painel administrativo
+              </button>
+            }
+
+            <div class="navbar__dropdown-divider"></div>
+            <button type="button" class="navbar__dropdown-item" (click)="logout()">
+              <fa-icon [icon]="faRightFromBracket"></fa-icon> Sair
+            </button>
+          </nav>
+        }
+      </div>
+    }
+  </div>
+</header>

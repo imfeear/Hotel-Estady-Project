@@ -1,0 +1,109 @@
+<div class="admin-layout">
+  <app-navbar></app-navbar>
+
+  <main class="admin-container">
+    <header class="admin-header">
+      <div>
+        <h1 class="admin-title">Gerenciar Hotéis</h1>
+        <p class="admin-subtitle">Visualize, edite ou remova as propriedades cadastradas.</p>
+      </div>
+      <button class="btn-primary" routerLink="/admin/hotels/new">
+        <fa-icon [icon]="faPlus"></fa-icon> Novo Hotel
+      </button>
+    </header>
+
+    <nav class="admin-tabs" aria-label="Seções do painel">
+      <a routerLink="/admin/hotels" class="admin-tabs__active">Hotéis publicados</a>
+      <a routerLink="/admin/hotel-applications">Solicitações</a>
+    </nav>
+
+    <section class="checkin-panel">
+      <div class="checkin-panel__info">
+        <fa-icon [icon]="faQrcode" class="checkin-panel__icon"></fa-icon>
+        <div>
+          <h3>Terminal de entrada e saída</h3>
+          <p>
+            Digite o código de confirmação gerado na reserva para dar entrada ou saída no hóspede.
+          </p>
+        </div>
+      </div>
+
+      <div class="checkin-panel__controls">
+        <input
+          type="text"
+          [formControl]="codeInput"
+          placeholder="Código (ex: JH-ABCDEF12)"
+          class="code-input"
+        />
+        <button class="btn-action btn-action--checkin" (click)="handleCode('checkin')">
+          Registrar entrada
+        </button>
+        <button class="btn-action btn-action--checkout" (click)="handleCode('checkout')">
+          Registrar saída
+        </button>
+      </div>
+    </section>
+
+    @if (error$ | async; as error) {
+      <div class="alert alert--error">{{ error }}</div>
+    }
+
+    <section class="table-container">
+      @if (hotels$ | async; as hotels) {
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Hotel</th>
+              <th>Localização</th>
+              <th>Preço</th>
+              <th>Quartos</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (hotel of hotels; track hotel.id) {
+              <tr>
+                <td>
+                  <div class="cell-hotel">
+                    <img [src]="hotel.imageUrl" alt="Capa" class="cell-hotel__img" />
+                    <span class="cell-hotel__name">{{ hotel.title }}</span>
+                  </div>
+                </td>
+                <td>{{ hotel.location }}</td>
+                <td>R$ {{ hotel.price }}</td>
+                <td>{{ hotel.rooms?.length || 0 }}</td>
+                <td>
+                  <div class="cell-actions">
+                    <button
+                      class="btn-icon btn-icon--edit"
+                      [routerLink]="['/admin/hotels/edit', hotel.id]"
+                      title="Editar"
+                    >
+                      <fa-icon [icon]="faEdit"></fa-icon>
+                    </button>
+                    <button
+                      class="btn-icon btn-icon--delete"
+                      (click)="deleteHotel(hotel.id, hotel.title)"
+                      title="Excluir"
+                    >
+                      <fa-icon [icon]="faTrash"></fa-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-state">
+                  <fa-icon [icon]="faHotel" class="empty-state__icon"></fa-icon>
+                  <p>Nenhum hotel cadastrado no momento.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <div class="loading-state">Carregando hotéis...</div>
+      }
+    </section>
+  </main>
+</div>

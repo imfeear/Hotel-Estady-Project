@@ -1,0 +1,3 @@
+# MongoDB files created by the database container.
+/data/*
+!/data/.gitkeep

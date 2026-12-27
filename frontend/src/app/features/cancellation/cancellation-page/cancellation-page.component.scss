@@ -1,0 +1,38 @@
+:host { display: block; }
+.cancellation-page { min-height: 100vh; background: var(--color-surface); }
+.cancellation-container { width: min(920px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 90px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-muted); font-size: .84rem; text-decoration: none; }
+.back-link:hover { color: var(--color-primary); }
+.cancellation-container > h1 { margin: 16px 0 32px; font-size: clamp(2rem, 4vw, 2.55rem); letter-spacing: -.04em; }
+.cancellation-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .75fr); gap: 28px; align-items: start; }
+.cancellation-form { display: grid; gap: 18px; }
+.policy-card { display: flex; gap: 14px; padding: 20px; border: 1px solid #9bd8b5; border-radius: 12px; color: #08683f; background: #e9f8ef; }
+.policy-card--penalty { border-color: #f1b5b5; color: #9b1c1c; background: #fff0f0; }
+.policy-card p { margin: 8px 0; color: inherit; font-size: .86rem; line-height: 1.5; }
+.policy-card span { font-size: .82rem; }
+.cancellation-form > label { margin-top: 8px; font-size: .86rem; font-weight: 700; }
+.cancellation-form select { min-height: 48px; padding: 0 14px; border: 1px solid var(--color-border-strong); border-radius: 8px; color: var(--color-text); background: white; }
+.warning { display: flex; gap: 12px; padding: 17px; border: 1px solid #f1d68e; border-radius: 10px; color: #76530b; background: #fff8e1; font-size: .8rem; line-height: 1.5; }
+.actions { display: flex; gap: 12px; margin-top: 12px; }
+.actions button, .success-card button, .state button { min-height: 44px; padding: 11px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.secondary { border: 1px solid var(--color-border-strong); color: var(--color-text); background: white; }
+.primary, .success-card button, .state button { border: 0; color: white; background: var(--color-primary); }
+.primary:disabled { opacity: .55; cursor: not-allowed; }
+.reservation-summary { overflow: hidden; border: 1px solid var(--color-border); border-radius: 12px; background: white; box-shadow: var(--shadow-card); }
+.reservation-summary img, .image-placeholder { width: 100%; height: 170px; object-fit: cover; background: var(--color-surface-subtle); }
+.reservation-summary h2 { margin: 16px 18px 3px; font-size: 1rem; }
+.reservation-summary > p { margin: 0 18px 16px; color: var(--color-text-muted); font-size: .78rem; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 15px 18px; border-top: 1px solid var(--color-border); }
+.summary-grid span { display: flex; flex-direction: column; color: var(--color-text-muted); font-size: .66rem; text-transform: uppercase; }
+.summary-grid strong { margin-top: 4px; color: var(--color-text); font-size: .75rem; text-transform: none; }
+.summary-total { display: flex; justify-content: space-between; padding: 16px 18px; border-top: 1px solid var(--color-border); font-size: .82rem; }
+.state, .success-card { display: grid; justify-items: center; gap: 12px; min-height: 320px; align-content: center; text-align: center; }
+.success-card { min-height: 360px; padding: 32px; border: 1px solid var(--color-border); border-radius: 16px; }
+.success-card > fa-icon { color: #087b4a; font-size: 3rem; }
+.success-card h2, .success-card p { margin: 0; }
+.success-card p { max-width: 480px; color: var(--color-text-muted); }
+.error-message { padding: 12px; border-radius: 8px; color: #9b1c1c; background: #fff0f0; }
+.spinner { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 720px) { .cancellation-grid { grid-template-columns: 1fr; } .reservation-summary { grid-row: 1; } }
+@media (max-width: 480px) { .cancellation-container { width: calc(100% - 32px); padding-top: 30px; } .actions { flex-direction: column-reverse; } .actions button { width: 100%; } }

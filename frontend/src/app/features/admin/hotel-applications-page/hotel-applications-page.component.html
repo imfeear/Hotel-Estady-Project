@@ -1,0 +1,137 @@
+<div class="layout">
+  <app-navbar></app-navbar>
+  <main class="page">
+    <header>
+      <div>
+        <span>Painel administrativo</span>
+        <h1>Solicitações de hotéis</h1>
+        <p>Analise os dados antes de publicar uma propriedade.</p>
+      </div>
+      <b><fa-icon [icon]="faClock"></fa-icon>{{ pendingCount() }} pendente(s)</b>
+    </header>
+    <nav class="tabs">
+      <a
+        routerLink="/admin/hotels"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Hotéis publicados</a
+      ><a routerLink="/admin/hotel-applications" routerLinkActive="active"
+        >Solicitações
+        @if (pendingCount()) {
+          <i>{{ pendingCount() }}</i>
+        }
+      </a>
+    </nav>
+    <div class="filters">
+      @for (option of ['pending', 'approved', 'rejected', 'all']; track option) {
+        <button [class.active]="filter() === option" (click)="setFilter($any(option))">
+          {{
+            option === 'pending'
+              ? 'Pendentes'
+              : option === 'approved'
+                ? 'Aprovadas'
+                : option === 'rejected'
+                  ? 'Rejeitadas'
+                  : 'Todas'
+          }}
+        </button>
+      }
+    </div>
+    @if (error(); as message) {
+      <div class="alert">
+        {{ message
+        }}<button (click)="load()">
+          <fa-icon [icon]="faRotateRight"></fa-icon>Tentar novamente
+        </button>
+      </div>
+    }
+    @if (loading()) {
+      <section class="empty">Carregando...</section>
+    } @else {
+      <section class="list">
+        @for (item of filtered(); track item.id) {
+          <article class="card">
+            <img [src]="item.hotel.imageUrl" [alt]="'Foto de ' + item.hotel.name" />
+            <div class="body">
+              <div class="top">
+                <span [class]="'status ' + item.status">{{ label(item.status) }}</span
+                ><time>{{ item.createdAt | date: 'dd/MM/yyyy HH:mm' }}</time>
+              </div>
+              <h2>{{ item.hotel.name }}</h2>
+              <p class="muted">{{ item.applicantEmail || 'Usuário cadastrado' }}</p>
+              <p class="muted">
+                <fa-icon [icon]="faLocationDot"></fa-icon> {{ item.hotel.city }},
+                {{ item.hotel.country }}
+              </p>
+              <p>{{ item.hotel.description }}</p>
+              <dl>
+                <div>
+                  <dt>Diária inicial</dt>
+                  <dd>R$ {{ item.hotel.price }}</dd>
+                </div>
+                <div>
+                  <dt>Acomodações</dt>
+                  <dd>{{ item.hotel.rooms?.length || 0 }}</dd>
+                </div>
+              </dl>
+              @if (item.rejectionReason) {
+                <div class="note">
+                  <strong>Motivo da rejeição</strong>
+                  <p>{{ item.rejectionReason }}</p>
+                </div>
+              }
+              @if (item.status === 'pending') {
+                @if (rejectingId() === item.id) {
+                  <div class="reject">
+                    <label [for]="'reason-' + item.id">Explique o que precisa ser ajustado</label
+                    ><textarea
+                      [id]="'reason-' + item.id"
+                      rows="3"
+                      maxlength="500"
+                      [formControl]="reason"
+                    ></textarea>
+                    @if (reason.invalid && reason.touched) {
+                      <small>Informe um motivo.</small>
+                    }
+                    <div>
+                      <button class="ghost" (click)="cancelRejection()">Cancelar</button
+                      ><button
+                        class="danger"
+                        [disabled]="processingId() === item.id"
+                        (click)="reject(item)"
+                      >
+                        Confirmar rejeição
+                      </button>
+                    </div>
+                  </div>
+                } @else {
+                  <div class="actions">
+                    <button
+                      class="approve"
+                      [disabled]="processingId() === item.id"
+                      (click)="approve(item)"
+                    >
+                      <fa-icon [icon]="faCheck"></fa-icon
+                      >{{
+                        processingId() === item.id ? 'Publicando...' : 'Aprovar e publicar'
+                      }}</button
+                    ><button class="danger" (click)="startRejection(item.id)">
+                      <fa-icon [icon]="faXmark"></fa-icon>Não aprovar
+                    </button>
+                  </div>
+                }
+              } @else if (item.status === 'approved' && item.hotelId) {
+                <a [routerLink]="['/hotel', item.hotelId]">Ver hotel publicado</a>
+              }
+            </div>
+          </article>
+        } @empty {
+          <section class="empty">
+            <fa-icon [icon]="faHotel"></fa-icon>
+            <h2>Nenhuma solicitação nesta categoria</h2>
+          </section>
+        }
+      </section>
+    }
+  </main>
+</div>

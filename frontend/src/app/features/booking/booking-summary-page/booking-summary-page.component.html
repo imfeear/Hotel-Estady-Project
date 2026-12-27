@@ -1,0 +1,291 @@
+<div class="summary-page">
+  <app-navbar></app-navbar>
+
+  <main class="summary-container">
+    @if (!bookingStore.hasActiveBooking() || !bookingStore.canContinueToSummary()) {
+      <section class="empty-state">
+        <fa-icon [icon]="faCircleExclamation"></fa-icon>
+
+        <h1>Não há uma reserva para revisar</h1>
+
+        <p>Selecione um hotel, pelo menos um quarto e datas válidas antes de continuar.</p>
+
+        <button type="button" class="primary-button" (click)="startAnotherBooking()">
+          Explorar hotéis
+        </button>
+      </section>
+    } @else if (bookingStore.isConfirmed()) {
+      @if (bookingStore.hotel(); as hotel) {
+        <section class="confirmation-heading">
+          <div class="status-icon">
+            <fa-icon [icon]="faCircleCheck"></fa-icon>
+          </div>
+
+          <h1>Reserva confirmada!</h1>
+
+          <p>
+            Sua hospedagem em
+            {{ hotel.location }} está garantida.
+          </p>
+        </section>
+
+        <section class="hotel-hero">
+          <img [src]="hotel.imageUrl" [alt]="hotel.name" />
+
+          <div class="hotel-hero__overlay">
+            <span>HOSPEDAGEM CONFIRMADA</span>
+            <h2>{{ hotel.name }}</h2>
+          </div>
+        </section>
+
+        <section class="confirmation-grid">
+          <article class="card">
+            <h3>Detalhes da reserva</h3>
+
+            <div class="details-grid">
+              <div>
+                <span>DATAS</span>
+                <strong>
+                  {{ formatDate(bookingStore.checkIn()) }}
+                  —
+                  {{ formatDate(bookingStore.checkOut()) }}
+                </strong>
+              </div>
+
+              <div>
+                <span>HÓSPEDES</span>
+                <strong>
+                  {{ bookingStore.adults() }}
+                  adulto(s)
+                </strong>
+              </div>
+
+              <div>
+                <span> CÓDIGO DE CONFIRMAÇÃO </span>
+                <strong>
+                  {{ confirmationCode() }}
+                </strong>
+              </div>
+
+              <div>
+                <span>TOTAL PAGO</span>
+                <strong>
+                  {{
+                    formatCurrency(
+                      bookingStore.confirmedReservation()?.finalCost ?? bookingStore.finalCost()
+                    )
+                  }}
+                </strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="card success-card">
+            <fa-icon [icon]="faCircleCheck"></fa-icon>
+
+            <h3>Tudo certo!</h3>
+
+            <p>A reserva poderá ser consultada no seu histórico.</p>
+
+            <button type="button" class="secondary-button" (click)="startAnotherBooking()">
+              Voltar para o início
+            </button>
+          </article>
+        </section>
+      }
+    } @else {
+      @if (bookingStore.hotel(); as hotel) {
+        <button type="button" class="back-button" (click)="goBackToHotel()">
+          <fa-icon [icon]="faArrowLeft"></fa-icon>
+
+          Voltar aos detalhes
+        </button>
+
+        <header class="review-heading">
+          <h1>Confirmar e pagar</h1>
+
+          <p>Revise sua viagem, escolha a forma de pagamento e confirme a reserva.</p>
+        </header>
+
+        <section class="hotel-hero">
+          <img [src]="hotel.imageUrl" [alt]="hotel.name" />
+
+          <div class="hotel-hero__overlay">
+            <span>{{ hotel.location }}</span>
+            <h2>{{ hotel.name }}</h2>
+          </div>
+        </section>
+
+        <div class="review-grid">
+          <div class="review-main">
+            <article class="card">
+              <h3>Detalhes da hospedagem</h3>
+
+              <div class="stay-row">
+                <fa-icon [icon]="faCalendarDays"></fa-icon>
+
+                <div>
+                  <span>Datas</span>
+
+                  <strong>
+                    {{ formatDate(bookingStore.checkIn()) }}
+                    —
+                    {{ formatDate(bookingStore.checkOut()) }}
+                  </strong>
+
+                  <small>
+                    {{ bookingStore.nightsCount() }}
+                    noite(s)
+                  </small>
+                </div>
+              </div>
+
+              <div class="stay-row">
+                <fa-icon [icon]="faUsers"></fa-icon>
+
+                <div>
+                  <span>Hóspedes</span>
+
+                  <strong>
+                    {{ bookingStore.adults() }}
+                    adulto(s) ·
+                    {{ bookingStore.childrenUnder5() }}
+                    criança(s)
+                  </strong>
+                </div>
+              </div>
+
+              <div class="stay-row">
+                <fa-icon [icon]="faBed"></fa-icon>
+
+                <div>
+                  <span>Quartos</span>
+
+                  @for (room of bookingStore.selectedRooms(); track room.id) {
+                    <strong>
+                      {{ room.name }}
+                    </strong>
+                  }
+                </div>
+              </div>
+            </article>
+
+            <article class="card payment-form-card">
+              <div class="payment-form-card__heading">
+                <div><span>PAGAMENTO SEGURO</span><h3>Pague com</h3></div>
+                <fa-icon [icon]="faShieldHalved"></fa-icon>
+              </div>
+              <label class="payment-option payment-option--selected">
+                <input type="radio" name="payment" checked />
+                <span><strong>Cartão de crédito ou débito</strong><small>Visa, Mastercard e Elo</small></span>
+              </label>
+              <div class="payment-fields">
+                <label class="full-field">Número do cartão<input inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" /></label>
+                <label>Validade<input inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" /></label>
+                <label>CVV<input inputmode="numeric" autocomplete="cc-csc" placeholder="123" /></label>
+              </div>
+              <label class="payment-option"><input type="radio" name="payment" /><span><strong>Pix</strong><small>Confirmação imediata</small></span></label>
+              <label class="payment-option"><input type="radio" name="payment" /><span><strong>Google Pay</strong><small>Pagamento rápido</small></span></label>
+              <label class="message-field">Mensagem para o anfitrião<textarea rows="3" placeholder="Conte um pouco sobre sua viagem..."></textarea></label>
+            </article>
+
+            <article class="card cancellation-policy">
+              <div class="cancellation-policy__icon">
+                <fa-icon [icon]="faShieldHalved"></fa-icon>
+              </div>
+
+              <div>
+                <h3>Política de cancelamento</h3>
+
+                <p>
+                  {{ hotel.cancellationPolicy }}
+                </p>
+
+                <small> Ao confirmar, você declara que leu e concorda com essa política. </small>
+              </div>
+            </article>
+          </div>
+
+          <aside class="card price-card">
+            <h3>Detalhamento de custos</h3>
+
+            <div class="price-row">
+              <span>
+                {{ formatCurrency(bookingStore.pricePerNight()) }}
+                ×
+                {{ bookingStore.nightsCount() }}
+                noite(s)
+              </span>
+
+              <strong>
+                {{ formatCurrency(bookingStore.roomCost()) }}
+              </strong>
+            </div>
+
+            <div class="price-row">
+              <span>Taxa de limpeza</span>
+              <strong>
+                {{ formatCurrency(bookingStore.cleaningFee()) }}
+              </strong>
+            </div>
+
+            <div class="price-row">
+              <span>Taxa de serviço</span>
+              <strong>
+                {{ formatCurrency(bookingStore.serviceFee()) }}
+              </strong>
+            </div>
+
+            @if (bookingStore.discountPercentage() > 0) {
+              <div class="promotion-applied">
+                <span>Promoção aplicada</span>
+                <div class="price-row price-row--discount">
+                  <span>{{ bookingStore.applicablePromotion()?.name }} ({{ bookingStore.discountPercentage() }}%)</span>
+                  <strong>-{{ formatCurrency(bookingStore.discountAmount()) }}</strong>
+                </div>
+              </div>
+            }
+
+            <div class="price-total">
+              <span>Total</span>
+
+              <strong>
+                {{ formatCurrency(bookingStore.finalCost()) }}
+              </strong>
+            </div>
+
+            @if (bookingStore.submissionError(); as errorMessage) {
+              <div class="availability-error" role="alert">
+                <fa-icon [icon]="faCircleExclamation"></fa-icon>
+
+                <span>{{ errorMessage }}</span>
+              </div>
+            }
+
+            <button
+              type="button"
+              class="primary-button confirm-button"
+              [disabled]="bookingStore.isSubmitting()"
+              (click)="confirmReservation()"
+            >
+              @if (bookingStore.isSubmitting()) {
+                <fa-icon class="spinner" [icon]="faSpinner"></fa-icon>
+
+                Verificando disponibilidade...
+              } @else {
+                Confirmar reserva
+              }
+            </button>
+
+            <p class="secure-note">
+              <fa-icon [icon]="faShieldHalved"></fa-icon>
+
+              Seus dados são enviados com segurança.
+            </p>
+          </aside>
+        </div>
+      }
+    }
+  </main>
+  <app-footer></app-footer>
+</div>

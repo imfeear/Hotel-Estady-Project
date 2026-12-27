@@ -1,0 +1,255 @@
+<aside class="booking-widget">
+  <div class="booking-widget__header">
+    <div class="booking-widget__price-info">
+      <!-- Exibe o preço somado ou 0 caso nenhum quarto seja selecionado -->
+      <span class="booking-widget__price">{{ formatCurrency(pricePerNight) }}</span>
+      <span class="booking-widget__night">por noite</span>
+    </div>
+    <div class="booking-widget__rating-info">
+      <span class="booking-widget__rating-score">★ {{ rating }}</span>
+      <span class="booking-widget__reviews">· {{ reviewsCount }} avaliações</span>
+    </div>
+  </div>
+
+  <form class="booking-widget__form" [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+    <div class="booking-widget__fields">
+      <div class="booking-widget__control booking-widget__control--dates">
+        <button
+          type="button"
+          class="booking-widget__date-trigger"
+          [class.booking-widget__trigger--active]="activePopover === 'dates'"
+          aria-haspopup="dialog"
+          [attr.aria-expanded]="activePopover === 'dates'"
+          [attr.aria-describedby]="dateErrorMessage ? 'booking-date-error' : null"
+          [attr.aria-invalid]="dateErrorMessage ? true : null"
+          (click)="togglePopover('dates')"
+        >
+          <span class="booking-widget__date-cell">
+            <span class="booking-widget__label">ENTRADA</span>
+            <span class="booking-widget__field-value">{{
+              formatSelectedDate(bookingForm.controls.checkIn.value)
+            }}</span>
+          </span>
+          <span class="booking-widget__date-cell">
+            <span class="booking-widget__label">SAÍDA</span>
+            <span class="booking-widget__field-value">{{
+              formatSelectedDate(bookingForm.controls.checkOut.value)
+            }}</span>
+          </span>
+          <fa-icon class="booking-widget__field-icon" [icon]="faCalendarDays"></fa-icon>
+        </button>
+
+        @if (activePopover === 'dates') {
+          <div
+            class="booking-widget__popover booking-widget__calendar"
+            role="dialog"
+            aria-label="Escolher datas da reserva"
+          >
+            <div class="booking-widget__calendar-header">
+              <button
+                type="button"
+                class="booking-widget__nav-btn"
+                aria-label="Mês anterior"
+                (click)="previousMonth()"
+              >
+                <fa-icon [icon]="faChevronLeft"></fa-icon>
+              </button>
+              <strong>{{ calendarTitle }}</strong>
+              <button
+                type="button"
+                class="booking-widget__nav-btn"
+                aria-label="Próximo mês"
+                (click)="nextMonth()"
+              >
+                <fa-icon [icon]="faChevronRight"></fa-icon>
+              </button>
+            </div>
+            <p class="booking-widget__calendar-hint">
+              {{
+                bookingForm.controls.checkIn.value && !bookingForm.controls.checkOut.value
+                  ? 'Agora escolha a data de saída'
+                  : 'Escolha as datas de entrada e saída'
+              }}
+            </p>
+            <div class="booking-widget__weekdays" aria-hidden="true">
+              @for (weekDay of weekDays; track $index) {
+                <span>{{ weekDay }}</span>
+              }
+            </div>
+            <div class="booking-widget__calendar-grid">
+              @for (calendarDay of calendarDays; track calendarDay.dateValue) {
+                <button
+                  type="button"
+                  class="booking-widget__day"
+                  [class.booking-widget__day--muted]="!calendarDay.isCurrentMonth"
+                  [class.booking-widget__day--selected]="isSelectedDate(calendarDay.dateValue)"
+                  [class.booking-widget__day--range]="isDateInRange(calendarDay.dateValue)"
+                  [disabled]="isPastDate(calendarDay.dateValue)"
+                  [attr.aria-label]="calendarDay.date.toLocaleDateString('pt-BR')"
+                  (click)="selectDate(calendarDay)"
+                >
+                  {{ calendarDay.day }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="booking-widget__control booking-widget__control--guests">
+        <button
+          type="button"
+          class="booking-widget__guest-trigger"
+          [class.booking-widget__trigger--active]="activePopover === 'guests'"
+          aria-haspopup="dialog"
+          [attr.aria-expanded]="activePopover === 'guests'"
+          (click)="togglePopover('guests')"
+        >
+          <span class="booking-widget__guest-copy">
+            <span class="booking-widget__label">HÓSPEDES</span>
+            <span class="booking-widget__field-value">{{ guestSummary() }}</span>
+          </span>
+          <fa-icon class="booking-widget__guest-icon" [icon]="faUserGroup"></fa-icon>
+          <fa-icon class="booking-widget__chevron" [icon]="faChevronDown"></fa-icon>
+        </button>
+
+        @if (activePopover === 'guests') {
+          <div
+            class="booking-widget__popover booking-widget__guest-popover"
+            role="dialog"
+            aria-label="Escolher número de hóspedes"
+          >
+            <div class="booking-widget__guest-row">
+              <div><strong>Adultos</strong><span>A partir de 5 anos</span></div>
+              <div class="booking-widget__stepper">
+                <button
+                  type="button"
+                  aria-label="Remover adulto"
+                  [disabled]="bookingForm.controls.adults.value <= 1"
+                  (click)="updateGuests('adults', -1)"
+                >
+                  <fa-icon [icon]="faMinus"></fa-icon>
+                </button>
+                <output aria-live="polite">{{ bookingForm.controls.adults.value }}</output>
+                <button
+                  type="button"
+                  aria-label="Adicionar adulto"
+                  [disabled]="bookingForm.controls.adults.value >= 10"
+                  (click)="updateGuests('adults', 1)"
+                >
+                  <fa-icon [icon]="faPlus"></fa-icon>
+                </button>
+              </div>
+            </div>
+            <div class="booking-widget__guest-row">
+              <div><strong>Crianças</strong><span>Menores de 5 anos</span></div>
+              <div class="booking-widget__stepper">
+                <button
+                  type="button"
+                  aria-label="Remover criança"
+                  [disabled]="bookingForm.controls.childrenUnder5.value <= 0"
+                  (click)="updateGuests('childrenUnder5', -1)"
+                >
+                  <fa-icon [icon]="faMinus"></fa-icon>
+                </button>
+                <output aria-live="polite">{{ bookingForm.controls.childrenUnder5.value }}</output>
+                <button
+                  type="button"
+                  aria-label="Adicionar criança"
+                  [disabled]="bookingForm.controls.childrenUnder5.value >= 10"
+                  (click)="updateGuests('childrenUnder5', 1)"
+                >
+                  <fa-icon [icon]="faPlus"></fa-icon>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="booking-widget__popover-done" (click)="closePopover()">
+              Concluir
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (dateErrorMessage; as message) {
+      <p id="booking-date-error" class="booking-widget__validation-error" role="alert">
+        {{ message }}
+      </p>
+    }
+
+    <!-- Lista dinâmica de quartos selecionados -->
+    <div class="booking-widget__room-select" style="margin: 1.5rem 0 1rem">
+      <h4 style="font-size: 1.1rem; font-weight: 600; color: #222; margin-bottom: 0.5rem">
+        Quartos selecionados
+      </h4>
+      <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.95rem; color: #222">
+        @for (room of selectedRooms; track room.id) {
+          <li>- 1x {{ room.name }} ({{ formatCurrency(room.price) }})</li>
+        } @empty {
+          <li style="color: #e61e4d; font-size: 0.85rem">
+            Selecione pelo menos um quarto para reservar.
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- REGRA: Botão bloqueado caso formulário seja inválido OU nenhum quarto selecionado -->
+    <button
+      type="submit"
+      class="booking-widget__submit-btn"
+      [disabled]="bookingForm.invalid || !canContinueToSummary"
+    >
+      Reservar
+    </button>
+  </form>
+
+  <p class="booking-widget__disclaimer">Você ainda não será cobrado</p>
+
+  @if (selectedRooms.length > 0) {
+    <div class="booking-widget__breakdown">
+      <div class="booking-widget__breakdown-row">
+        <span class="booking-widget__breakdown-item"
+          >{{ formatCurrency(pricePerNight) }} × {{ nightsCount }} noite(s)</span
+        >
+        <span class="booking-widget__breakdown-value">{{ formatCurrency(roomCost) }}</span>
+      </div>
+      <div class="booking-widget__breakdown-row">
+        <span class="booking-widget__breakdown-item">Taxa de limpeza</span>
+        <span class="booking-widget__breakdown-value">{{ formatCurrency(cleaningFee) }}</span>
+      </div>
+      <div class="booking-widget__breakdown-row">
+        <span class="booking-widget__breakdown-item">Taxa de serviço da Jala Hotéis</span>
+        <span class="booking-widget__breakdown-value">{{ formatCurrency(serviceFee) }}</span>
+      </div>
+      @if (discountPercentage > 0) {
+        <div class="booking-widget__breakdown-row">
+          <span class="booking-widget__breakdown-item">Desconto ({{ discountPercentage }}%)</span>
+          <span class="booking-widget__breakdown-value">{{ formatCurrency(-discountAmount) }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="booking-widget__total">
+      <span class="booking-widget__total-label">Total antes dos impostos</span>
+      <span class="booking-widget__total-value">{{ formatCurrency(finalCost) }}</span>
+    </div>
+  }
+
+  <div
+    class="booking-widget__secure-badge"
+    style="
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid #f3dada;
+      border-radius: 8px;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    "
+  >
+    <fa-icon [icon]="faShield" style="color: #8c0e2c; font-size: 1.5rem"></fa-icon>
+    <span style="font-size: 0.8rem; color: #52525b; line-height: 1.4"
+      >Reserva segura e atendimento ao hóspede 24 horas por dia, garantidos pela Jala Hotéis.</span
+    >
+  </div>
+</aside>

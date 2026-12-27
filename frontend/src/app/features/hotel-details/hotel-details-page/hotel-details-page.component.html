@@ -1,0 +1,231 @@
+<div class="details-layout">
+  <app-navbar></app-navbar>
+
+  <main class="details-container">
+    @if (error$ | async; as errorMessage) {
+      <div class="details-error">{{ errorMessage }}</div>
+    } @else if (hotel$ | async; as hotel) {
+      <!-- Cabeçalho -->
+      <header class="details-header">
+        <h1 class="details-header__title">{{ hotel.title }}</h1>
+        <div class="details-header__meta">
+          <div class="details-header__info">
+            <span class="details-header__rating"
+              ><fa-icon [icon]="faStar"></fa-icon> {{ hotel.rating }}</span
+            >
+            <span class="details-header__reviews">124 avaliações</span>
+            <span class="details-header__location"> {{ hotel.location }}</span>
+          </div>
+          <div class="details-header__actions">
+            <button class="details-btn"><fa-icon [icon]="faShare"></fa-icon> Compartilhar</button>
+            <button
+              type="button"
+              class="details-btn"
+              [class.details-btn--favorite-active]="isFavorite(hotel)"
+              [attr.aria-pressed]="isFavorite(hotel)"
+              (click)="toggleFavorite(hotel)"
+            >
+              <fa-icon [icon]="faHeart"></fa-icon>
+              {{ isFavorite(hotel) ? 'Salvo' : 'Salvar' }}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="details-gallery">
+        <img class="details-gallery__main" [src]="hotel.imageUrl" alt="Foto principal do hotel" />
+        <div class="details-gallery__grid">
+          <img class="details-gallery__sub" [src]="hotel.imageUrl" alt="Detalhe do hotel 1" />
+          <img
+            class="details-gallery__sub details-gallery__sub--tr"
+            [src]="hotel.imageUrl"
+            alt="Detalhe do hotel 2"
+          />
+          <img class="details-gallery__sub" [src]="hotel.imageUrl" alt="Detalhe do hotel 3" />
+          <img
+            class="details-gallery__sub details-gallery__sub--br"
+            [src]="hotel.imageUrl"
+            alt="Detalhe do hotel 4"
+          />
+          <button class="details-gallery__show-all-btn">Mostrar todas as fotos</button>
+        </div>
+      </section>
+
+      <!-- Layout 2 Colunas -->
+      <div class="details-content">
+        <!-- Coluna Esquerda: Informações -->
+        <div class="details-info">
+          <div class="details-info__host">
+            <div>
+              @if (hotel.host; as host) {
+                <h2>Hospedagem oferecida por {{ host.name }}</h2>
+                @if (host.bio) {
+                  <p>{{ host.bio }}</p>
+                }
+                <a class="details-info__host-link" [routerLink]="['/host', hotel.id]">
+                  Ver perfil do anfitrião
+                </a>
+              } @else {
+                <h2>Anfitrião não informado</h2>
+              }
+            </div>
+            @if (hotel.host?.avatarUrl; as avatarUrl) {
+              <img
+                class="details-info__avatar"
+                [src]="avatarUrl"
+                [alt]="'Foto de ' + hotel.host?.name"
+              />
+            } @else {
+              <div class="details-info__avatar details-info__avatar--empty">
+                <fa-icon [icon]="faUser"></fa-icon>
+              </div>
+            }
+          </div>
+
+          <div class="details-info__highlights">
+            @if (hotel.host?.isSuperhost) {
+              <div class="highlight-item">
+                <fa-icon class="highlight-icon" [icon]="faMedal"></fa-icon>
+                <div>
+                  <h4>{{ hotel.host?.name }} é destaque entre anfitriões</h4>
+                  <p>Anfitriões de destaque são experientes e muito bem avaliados.</p>
+                </div>
+              </div>
+            }
+            <div class="highlight-item">
+              <fa-icon class="highlight-icon" [icon]="faLocationDot"></fa-icon>
+              <div>
+                <h4>Ótima localização</h4>
+                <p>95% dos hóspedes recentes deram 5 estrelas para a localização.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <fa-icon class="highlight-icon" [icon]="faCalendarXmark"></fa-icon>
+              <div>
+                <h4>Cancelamento gratuito por 48 horas</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-info__rooms">
+            <div class="details-info__rooms-heading">
+              <h3>Selecione seus quartos</h3>
+              <button type="button" class="combination-link" (click)="openCombinations(hotel)">
+                Ver combinações para o grupo
+              </button>
+            </div>
+            <p class="details-info__rooms-subtitle">
+              Escolha entre nossos espaços minimalistas cuidadosamente selecionados.
+            </p>
+
+            <div class="room-list">
+              @for (room of hotel.rooms; track room.id) {
+                <label
+                  class="room-card"
+                  [class.room-card--selected]="isRoomSelected(room)"
+                  [class.room-card--suggested]="isRoomSuggested(room) && !isRoomSelected(room)"
+                >
+                  <div class="room-card__checkbox">
+                    <input
+                      type="checkbox"
+                      [checked]="isRoomSelected(room)"
+                      (change)="toggleRoomSelection(room)"
+                    />
+                  </div>
+
+                  <div class="room-card__content">
+                    @if (isRoomSuggested(room) && !isRoomSelected(room)) {
+                      <span class="room-card__badge-suggested">Melhor opção para sua busca</span>
+                    }
+
+                    <h4 class="room-card__title">{{ room.name }}</h4>
+                    <p class="room-card__desc">{{ room.description }}</p>
+
+                    <div class="room-card__meta">
+                      <span class="room-card__capacity">
+                        <fa-icon [icon]="faUser"></fa-icon> {{ room.adultsCapacity }} adulto(s)
+                      </span>
+                      <span class="room-card__capacity">
+                        @if (room.childrenCapacity > 0) {
+                          <fa-icon [icon]="faChild"></fa-icon>
+                          {{ room.childrenCapacity }} criança(s)
+                        } @else {
+                          <fa-icon [icon]="faBan"></fa-icon> Não aceita crianças
+                        }
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="room-card__price">
+                    <strong>{{ formatCurrency(room.price) }}</strong> por noite
+                  </div>
+                </label>
+              } @empty {
+                <p style="color: #71717a">Nenhum quarto cadastrado para este hotel.</p>
+              }
+            </div>
+          </div>
+
+          <div class="details-info__description">
+            <p>
+              {{
+                hotel.description ||
+                  'Viva uma experiência de conforto e tranquilidade nesta hospedagem cuidadosamente selecionada.'
+              }}
+            </p>
+            <button class="details-btn details-btn--link">Mostrar mais &gt;</button>
+          </div>
+
+          <div class="details-info__amenities">
+            <h3>O que este lugar oferece</h3>
+            <div class="amenities-grid">
+              <div class="amenity"><fa-icon [icon]="faWater"></fa-icon> Vista para o mar</div>
+              <div class="amenity">
+                <fa-icon [icon]="faWater"></fa-icon> Piscina de borda infinita privativa
+              </div>
+              <div class="amenity"><fa-icon [icon]="faWifi"></fa-icon> Wi-Fi rápido</div>
+              <div class="amenity">Cozinha equipada</div>
+              <div class="amenity"><fa-icon [icon]="faCar"></fa-icon> Estacionamento gratuito</div>
+              <div class="amenity"><fa-icon [icon]="faSnowflake"></fa-icon> Ar-condicionado</div>
+            </div>
+            <button class="details-btn details-btn--outline">
+              Mostrar todas as 45 comodidades
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Widget de Reserva (Dumb Component) -->
+        <!-- Coluna Direita: Widget de Reserva (Dumb Component) -->
+        <div class="details-sidebar">
+          <aside class="promotions-panel">
+            <strong>Promoções disponíveis</strong>
+            <span><b>✓</b> Crianças menores de 5 anos recebem benefício automático.</span>
+            <span><b>✓</b> Grupos com 8+ adultos recebem desconto no checkout.</span>
+          </aside>
+          @let booking = bookingStore;
+          <app-booking-widget
+            [selectedRooms]="booking.selectedRooms()"
+            [initialFilters]="bookingFilters()"
+            [pricePerNight]="booking.pricePerNight()"
+            [nightsCount]="booking.nightsCount()"
+            [roomCost]="booking.roomCost()"
+            [cleaningFee]="booking.cleaningFee()"
+            [serviceFee]="booking.serviceFee()"
+            [discountPercentage]="booking.discountPercentage()"
+            [discountAmount]="booking.discountAmount()"
+            [finalCost]="booking.finalCost()"
+            [canContinueToSummary]="booking.canContinueToSummary()"
+            [rating]="hotel.rating"
+            [reviewsCount]="124"
+            (filtersChange)="handleFiltersChange($event)"
+            (reserve)="handleReservation($event)"
+          >
+          </app-booking-widget>
+        </div>
+      </div>
+    } @else {
+      <div class="details-loading">Carregando detalhes do hotel...</div>
+    }
+  </main>
+  <app-footer></app-footer>
+</div>

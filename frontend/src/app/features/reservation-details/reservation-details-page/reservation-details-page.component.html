@@ -1,0 +1,204 @@
+<div class="details-page">
+  <app-navbar></app-navbar>
+  <main class="details-container">
+    <a class="back-link" routerLink="/history"
+      ><fa-icon [icon]="faArrowLeft"></fa-icon> Voltar para minhas reservas</a
+    >
+
+    @if (loading()) {
+      <section class="state-card" aria-live="polite">
+        <fa-icon class="spinner" [icon]="faSpinner"></fa-icon>
+        <h1>Carregando reserva...</h1>
+        <p>Estamos reunindo os detalhes da sua hospedagem.</p>
+      </section>
+    } @else if (error(); as errorMessage) {
+      <section class="state-card">
+        <fa-icon class="error-icon" [icon]="faTriangleExclamation"></fa-icon>
+        <h1>Não foi possível abrir a reserva</h1>
+        <p>{{ errorMessage }}</p>
+        <a class="primary-button" routerLink="/history">Voltar ao histórico</a>
+      </section>
+    } @else if (reservation(); as item) {
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">DETALHES DA RESERVA</span>
+          <h1>{{ hotel()?.title || 'Sua hospedagem' }}</h1>
+          <p>
+            <fa-icon [icon]="faLocationDot"></fa-icon>
+            {{ hotel()?.location || 'Localização do hotel' }}
+          </p>
+        </div>
+        <div class="status-block">
+          <span
+            class="status-badge"
+            [class.status-badge--confirmed]="item.status === 'confirmed'"
+            [class.status-badge--cancelled]="item.status === 'cancelled'"
+            [class.status-badge--pending]="item.status === 'pending'"
+            [class.status-badge--in-progress]="item.status === 'in_progress'"
+            [class.status-badge--finished]="item.status === 'finished'"
+          >
+            <fa-icon [icon]="item.status === 'cancelled' ? faCircleXmark : faCircleCheck"></fa-icon>
+            {{ statusLabel(item.status) }}
+          </span>
+          <span>Código {{ confirmationCode(item._id) }}</span>
+        </div>
+      </header>
+
+      <div class="content-grid">
+        <div class="main-column">
+          <section class="hotel-card">
+            @if (hotel()?.imageUrl; as imageUrl) {
+              <img [src]="imageUrl" [alt]="hotel()?.title || 'Hotel da reserva'" />
+            }
+            <div class="stay-summary">
+              <div class="summary-item">
+                <span>CHECK-IN</span><strong>{{ formatDate(item.checkIn) }}</strong
+                ><small>A partir das 14h</small>
+              </div>
+              <span class="stay-duration"
+                >{{ nights() }} {{ nights() === 1 ? 'noite' : 'noites' }}</span
+              >
+              <div class="summary-item summary-item--right">
+                <span>CHECK-OUT</span><strong>{{ formatDate(item.checkOut) }}</strong
+                ><small>Até as 12h</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="info-card">
+            <div class="section-title">
+              <fa-icon [icon]="faBed"></fa-icon>
+              <div>
+                <span>ACOMODAÇÃO</span>
+                <h2>
+                  {{ item.roomIds.length }} {{ item.roomIds.length === 1 ? 'quarto' : 'quartos' }}
+                </h2>
+              </div>
+            </div>
+            <div class="room-list">
+              @for (room of selectedRooms(); track room.id; let index = $index) {
+                <article class="room-row">
+                  <div class="room-number">{{ index + 1 }}</div>
+                  <div>
+                    <strong>{{ room.name }}</strong>
+                    <p>{{ room.description }}</p>
+                  </div>
+                  <span>{{ formatCurrency(room.price) }} / noite</span>
+                </article>
+              } @empty {
+                @for (roomId of item.roomIds; track roomId; let index = $index) {
+                  <article class="room-row">
+                    <div class="room-number">{{ index + 1 }}</div>
+                    <div>
+                      <strong>Quarto reservado</strong>
+                      <p>Incluso nesta hospedagem</p>
+                    </div>
+                  </article>
+                }
+              }
+            </div>
+          </section>
+
+          <section class="info-card guest-card">
+            <div class="section-title">
+              <fa-icon [icon]="faUsers"></fa-icon>
+              <div>
+                <span>HÓSPEDES</span>
+                <h2>{{ totalGuests() }} {{ totalGuests() === 1 ? 'hóspede' : 'hóspedes' }}</h2>
+              </div>
+            </div>
+            <p>{{ item.adultsCount }} {{ item.adultsCount === 1 ? 'adulto' : 'adultos' }}</p>
+            @if (item.childrenUnder5Count > 0) {
+              <p>
+                {{ item.childrenUnder5Count }}
+                {{
+                  item.childrenUnder5Count === 1
+                    ? 'criança menor de 5 anos'
+                    : 'crianças menores de 5 anos'
+                }}
+              </p>
+            }
+          </section>
+
+          @if (item.actualCheckInAt || item.actualCheckOutAt) {
+            <section class="info-card timeline-card">
+              <div class="section-title">
+                <fa-icon [icon]="faClock"></fa-icon>
+                <div>
+                  <span>REGISTROS</span>
+                  <h2>Horários da hospedagem</h2>
+                </div>
+              </div>
+              @if (item.actualCheckInAt) {
+                <p>
+                  <strong>Entrada registrada</strong
+                  ><span>{{ formatDateTime(item.actualCheckInAt) }}</span>
+                </p>
+              }
+              @if (item.actualCheckOutAt) {
+                <p>
+                  <strong>Saída registrada</strong
+                  ><span>{{ formatDateTime(item.actualCheckOutAt) }}</span>
+                </p>
+              }
+            </section>
+          }
+        </div>
+
+        <aside class="side-column">
+          <section class="price-card">
+            <div class="section-title">
+              <fa-icon [icon]="faReceipt"></fa-icon>
+              <div>
+                <span>PAGAMENTO</span>
+                <h2>Resumo de valores</h2>
+              </div>
+            </div>
+            <dl>
+              <div>
+                <dt>Diárias</dt>
+                <dd>{{ formatCurrency(item.roomCost) }}</dd>
+              </div>
+              @if (item.discountAmount > 0) {
+                <div class="discount">
+                  <dt>Desconto promocional</dt>
+                  <dd>− {{ formatCurrency(item.discountAmount) }}</dd>
+                </div>
+              }
+              <div>
+                <dt>Taxa de limpeza</dt>
+                <dd>{{ formatCurrency(item.cleaningFee) }}</dd>
+              </div>
+              <div>
+                <dt>Taxa de serviço</dt>
+                <dd>{{ formatCurrency(item.serviceFee) }}</dd>
+              </div>
+              <div class="total">
+                <dt>Total</dt>
+                <dd>{{ formatCurrency(item.finalCost) }}</dd>
+              </div>
+            </dl>
+            <p class="payment-note">
+              <fa-icon [icon]="faCalendarCheck"></fa-icon> Reserva realizada em
+              {{ formatDate(item.createdAt) }}
+            </p>
+          </section>
+          <section class="help-card">
+            <h3>Precisa alterar seus planos?</h3>
+            @if (canCancel(item)) {
+              <p>O cancelamento está disponível para esta reserva.</p>
+              <a class="outline-button" [routerLink]="['/history', item._id, 'cancel']"
+                >Cancelar reserva</a
+              >
+            } @else if (item.status === 'cancelled') {
+              <p>Esta reserva foi cancelada.</p>
+            } @else {
+              <p>O prazo para cancelamento desta reserva não está disponível.</p>
+            }
+          </section>
+        </aside>
+      </div>
+    }
+  </main>
+  <app-footer></app-footer>
+</div>

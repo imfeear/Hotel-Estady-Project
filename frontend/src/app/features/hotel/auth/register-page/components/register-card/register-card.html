@@ -1,0 +1,142 @@
+<div class="register-card">
+  <header class="card-header">
+    <h1>Crie sua conta</h1>
+    <p>Encontre conforto na sua viagem</p>
+  </header>
+
+  @if (serverError(); as error) {
+    <div class="form-alert form-alert--error" role="alert" aria-live="assertive">
+      {{ error }}
+    </div>
+  }
+
+  <div class="social-login-section">
+    <button type="button" class="btn btn-social">
+      <fa-icon [icon]="faGoogle" class="social-icon google-color"></fa-icon>
+
+      Continue com Google
+    </button>
+  </div>
+
+  <div class="separator-with-text">
+    <span class="separator-text"> OU </span>
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="register-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName"> Primeiro nome </label>
+
+        <input
+          type="text"
+          id="firstName"
+          formControlName="firstName"
+          placeholder="João"
+          autocomplete="given-name"
+          class="form-control"
+          [class.form-control--invalid]="isFieldInvalid('firstName')"
+          [attr.aria-invalid]="isFieldInvalid('firstName')"
+        />
+
+        @if (hasFieldError('firstName', 'required')) {
+          <span class="field-error"> Informe seu primeiro nome. </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="lastName"> Sobrenome </label>
+
+        <input
+          type="text"
+          id="lastName"
+          formControlName="lastName"
+          placeholder="Silva"
+          autocomplete="family-name"
+          class="form-control"
+          [class.form-control--invalid]="isFieldInvalid('lastName')"
+          [attr.aria-invalid]="isFieldInvalid('lastName')"
+        />
+
+        @if (hasFieldError('lastName', 'required')) {
+          <span class="field-error"> Informe seu sobrenome. </span>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email"> E-mail </label>
+
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        placeholder="joao@exemplo.com"
+        autocomplete="email"
+        class="form-control"
+        [class.form-control--invalid]="isFieldInvalid('email')"
+        [attr.aria-invalid]="isFieldInvalid('email')"
+      />
+
+      @if (hasFieldError('email', 'required')) {
+        <span class="field-error"> Informe seu e-mail. </span>
+      } @else if (hasFieldError('email', 'email')) {
+        <span class="field-error"> Informe um e-mail válido. </span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password"> Senha </label>
+
+      <div class="input-with-icon">
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Mínimo de 6 caracteres"
+          autocomplete="new-password"
+          class="form-control"
+          [class.form-control--invalid]="isFieldInvalid('password')"
+          [attr.aria-invalid]="isFieldInvalid('password')"
+        />
+
+        <button
+          type="button"
+          class="icon-button trailing-icon-button"
+          aria-label="Mostrar ou esconder senha"
+        >
+          <fa-icon [icon]="faEye" class="eye-icon"></fa-icon>
+        </button>
+      </div>
+
+      @if (hasFieldError('password', 'required')) {
+        <span class="field-error"> Informe uma senha. </span>
+      } @else if (hasFieldError('password', 'minlength')) {
+        <span class="field-error"> A senha deve ter pelo menos 6 caracteres. </span>
+      }
+    </div>
+
+    <div class="checkbox-group">
+      <input
+        type="checkbox"
+        id="marketingConsent"
+        formControlName="marketingConsent"
+        class="custom-checkbox"
+      />
+
+      <label for="marketingConsent">
+        Receba e-mails de marketing da Jala Hotéis sobre novos destinos, dicas de viagem e ofertas
+        exclusivas.
+      </label>
+    </div>
+
+    <button type="submit" class="btn btn-submit" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Criando conta...' : 'Aceitar e continuar' }}
+    </button>
+  </form>
+
+  <footer class="card-footer">
+    Já tem uma conta?
+
+    <a routerLink="/login" [queryParams]="{ returnUrl }" class="login-link"> Entrar </a>
+  </footer>
+</div>
