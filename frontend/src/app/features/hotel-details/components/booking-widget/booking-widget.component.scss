@@ -23,7 +23,7 @@
     }
     .booking-widget__night {
       font-size: 1rem;
-      color: #71717a;
+      color: #53645e;
       margin-left: 0.2rem;
     }
   }
@@ -33,7 +33,7 @@
     font-weight: 500;
     color: #222;
     .booking-widget__reviews {
-      color: #71717a;
+      color: #53645e;
       text-decoration: underline;
       cursor: pointer;
     }
@@ -76,7 +76,7 @@
     &:focus-visible,
     &.booking-widget__trigger--active {
       border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(140, 14, 44, 0.12);
+      box-shadow: 0 0 0 3px rgba(23, 76, 66, 0.12);
       outline: none;
     }
   }
@@ -133,7 +133,7 @@
 
   &__chevron {
     grid-column: 3;
-    color: #71717a;
+    color: #53645e;
     font-size: 0.75rem;
     transition: transform 0.18s ease;
   }
@@ -209,7 +209,7 @@
 
   &__calendar-hint {
     margin: 0.65rem 0 0.8rem;
-    color: #71717a;
+    color: #53645e;
     font-size: 0.75rem;
     text-align: center;
   }
@@ -240,7 +240,7 @@
     cursor: pointer;
 
     &:hover {
-      background: #f5e9ec;
+      background: var(--color-primary-soft);
     }
     &:focus-visible {
       outline: 2px solid var(--color-primary);
@@ -285,7 +285,7 @@
       font-size: 0.95rem;
     }
     span {
-      color: #71717a;
+      color: #53645e;
       font-size: 0.75rem;
     }
   }
@@ -313,7 +313,7 @@
         color: var(--color-primary);
       }
       &:focus-visible {
-        outline: 2px solid rgba(140, 14, 44, 0.25);
+        outline: 2px solid rgba(23, 76, 66, 0.25);
         outline-offset: 2px;
       }
       &:disabled {
@@ -335,7 +335,7 @@
     padding: 0.5rem 0.75rem;
     border: 0;
     border-radius: 8px;
-    background: #f5e9ec;
+    background: var(--color-primary-soft);
     color: var(--color-primary);
     font: inherit;
     font-size: 0.8rem;
@@ -378,7 +378,7 @@
   &__disclaimer {
     text-align: center;
     font-size: 0.85rem;
-    color: #71717a;
+    color: #53645e;
     margin: 1rem 0;
   }
 
@@ -391,7 +391,7 @@
   }
   &__breakdown-item {
     text-decoration: underline;
-    color: #71717a;
+    color: #53645e;
   }
 
   &__total {

@@ -3,12 +3,9 @@
 
   <main>
     <section class="hero">
-      <div class="hero__overlay"></div>
       <div class="hero__content">
-        <span class="hero__eyebrow">HOTÉIS PARA CADA TIPO DE VIAGEM</span>
-        <h1>Encontre o hotel certo no destino que você ama</h1>
-        <p>Compare hotéis de diferentes redes e faça sua reserva em um só lugar.</p>
-
+        <h1>Encontre seu lugar para ficar.</h1>
+        <p>Compare hotéis, confira os quartos disponíveis e reserve sua próxima estadia.</p>
         <form class="discovery-search" [formGroup]="searchForm" (ngSubmit)="search()">
           <label class="discovery-search__field discovery-search__field--city">
             <span>Destino</span>
@@ -39,25 +36,21 @@
           </button>
         </form>
       </div>
+      <div class="hero__photo" aria-hidden="true"></div>
     </section>
 
     <section class="destinations">
       <header class="section-heading">
         <div>
-          <span>EXPLORE O BRASIL</span>
-          <h2>Destinos que valem a viagem</h2>
+          <h2>Explore por destino</h2>
         </div>
-        <p>
-          Escolha uma cidade para ver todos os hotéis disponíveis e onde cada um está localizado.
-        </p>
       </header>
 
       @if (destinations$ | async; as destinations) {
         <div class="destination-grid">
           @for (destination of destinations; track destination.city) {
             <button class="destination-card" type="button" (click)="openDestination(destination)">
-              <img [src]="destination.imageUrl" [alt]="'Hotéis em ' + destination.city" />
-              <span class="destination-card__shade"></span>
+              <img [src]="destination.imageUrl" alt="" loading="lazy" />
               <span class="destination-card__content">
                 <span class="destination-card__location">
                   <fa-icon [icon]="faLocationDot"></fa-icon>{{ destination.country }}
@@ -69,7 +62,7 @@
                   {{ destination.startingPrice }}
                 </span>
                 <span class="destination-card__action">
-                  Explorar hotéis <fa-icon [icon]="faArrowRight"></fa-icon>
+                  <fa-icon [icon]="faArrowRight" aria-hidden="true"></fa-icon>
                 </span>
               </span>
             </button>
@@ -83,8 +76,7 @@
     <section class="category-discovery" aria-labelledby="category-title">
       <header class="section-heading section-heading--compact">
         <div>
-          <span>ENCONTRE O SEU ESTILO</span>
-          <h2 id="category-title">Que tipo de estadia combina com você?</h2>
+          <h2 id="category-title">Encontre por categoria</h2>
         </div>
       </header>
       <div class="category-grid">
@@ -101,8 +93,7 @@
     <section class="featured-hotels" aria-labelledby="featured-title">
       <header class="section-heading">
         <div>
-          <span>MAIS BEM AVALIADOS</span>
-          <h2 id="featured-title">Hotéis que estão em alta</h2>
+          <h2 id="featured-title">Hotéis mais bem avaliados</h2>
         </div>
         <button type="button" class="view-all" (click)="openAllHotels()">
           Ver todos <fa-icon [icon]="faArrowRight"></fa-icon>
@@ -118,16 +109,6 @@
       }
     </section>
 
-    <section class="marketplace-message">
-      <div>
-        <span>UMA PLATAFORMA, MUITAS POSSIBILIDADES</span>
-        <h2>Hotéis independentes e grandes redes, lado a lado</h2>
-      </div>
-      <p>
-        A Jala Hotéis conecta viajantes a hotéis. Você compara localização, quartos, preços e
-        benefícios antes de decidir.
-      </p>
-    </section>
   </main>
 
   <app-footer></app-footer>

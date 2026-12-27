@@ -1,24 +1,25 @@
 :root {
-  --color-primary: #8c0e2c;
-  --color-primary-hover: #6f0b23;
-  --color-primary-soft: #fff1f4;
-  --color-text: #222222;
-  --color-text-muted: #71717a;
-  --color-border: #e4e4e7;
-  --color-border-strong: #d4d4d8;
+  --color-primary: #174c42;
+  --color-primary-hover: #103b33;
+  --color-primary-soft: #e9f1eb;
+  --color-text: #182c28;
+  --color-text-muted: #53645e;
+  --color-border: #e0e7e1;
+  --color-border-strong: #c7d3cc;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f7f7f8;
+  --color-surface-subtle: #f4f6f2;
   --color-danger: #b42318;
   --color-success: #087b4a;
-  --page-background: linear-gradient(180deg, #ffffff 0%, #fff7f8 100%);
-  --content-max-width: 1280px;
+  --page-background: #f6f4ee;
+  --content-max-width: 1200px;
+  --font-display: Georgia, 'Times New Roman', serif;
   --content-padding: clamp(1rem, 3vw, 2rem);
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.125rem;
-  --shadow-card: 0 6px 20px rgba(73, 31, 40, 0.08);
-  --shadow-floating: 0 12px 36px rgba(31, 24, 26, 0.14);
+  --shadow-card: 0 6px 20px rgba(24, 44, 40, 0.08);
+  --shadow-floating: 0 12px 36px rgba(24, 44, 40, 0.14);
 
   /* Compatibilidade com os nomes usados nos componentes existentes. */
   --primary-color: var(--color-primary);
@@ -36,7 +37,6 @@ html {
 }
 
 body {
-  min-width: 20rem;
   min-height: 100%;
   margin: 0;
   overflow-x: hidden;
@@ -85,7 +85,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(140, 14, 44, 0.2);
+  outline: 3px solid rgba(23, 76, 66, 0.2);
   outline-offset: 2px;
 }
 
@@ -139,7 +139,7 @@ img {
   border: 0.3rem solid #ffffff;
   border-radius: 50% 50% 50% 0;
   background: var(--color-primary);
-  box-shadow: 0 4px 14px rgba(31, 24, 26, 0.32);
+  box-shadow: 0 4px 14px rgba(24, 44, 40, 0.32);
   transform: rotate(-45deg);
 }
 
@@ -152,4 +152,17 @@ img {
   border-radius: 50%;
   content: '';
   background: #ffffff;
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 0.55rem 0.55rem 0.55rem 0.12rem;
+  color: #fff;
+  background: var(--color-primary);
+  font: italic 700 1.6rem / 1 var(--font-display);
+  letter-spacing: normal;
 }

@@ -1,14 +1,18 @@
 <header class="navbar">
-  <a class="navbar__logo" routerLink="/home" aria-label="Jala Hotéis — página inicial">
-    <fa-icon class="navbar__logo-icon" [icon]="faCompass"></fa-icon>
-    <span class="navbar__logo-text">Jala Hotéis</span>
+  <a class="navbar__logo" routerLink="/home" aria-label="Estady — página inicial">
+    <span class="brand-mark" aria-hidden="true">e</span>
+    <span class="navbar__logo-text">Estady</span>
   </a>
 
   <nav class="navbar__links" aria-label="Navegação principal">
-    <a routerLink="/home">Descobrir</a>
-    <a routerLink="/history">Viagens</a>
-    <a routerLink="/search">Hotéis</a>
-    <a routerLink="/favorites">Favoritos</a>
+    <a routerLink="/home" routerLinkActive="is-active" ariaCurrentWhenActive="page"><fa-icon [icon]="faCompass" aria-hidden="true"></fa-icon><span>Descobrir</span></a>
+    <a routerLink="/history" routerLinkActive="is-active" ariaCurrentWhenActive="page"><fa-icon [icon]="faSuitcaseRolling" aria-hidden="true"></fa-icon><span>Viagens</span></a>
+    <a routerLink="/search" routerLinkActive="is-active" ariaCurrentWhenActive="page"><fa-icon [icon]="faSearch" aria-hidden="true"></fa-icon><span>Explorar hotéis</span></a>
+    <a routerLink="/favorites" routerLinkActive="is-active" ariaCurrentWhenActive="page"><fa-icon [icon]="faHeart" aria-hidden="true"></fa-icon><span>Favoritos</span></a>
+    <a class="navbar__host-link--compact" routerLink="/host/hotel/new" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+      <fa-icon [icon]="faHouseUser" aria-hidden="true"></fa-icon>
+      <span>Cadastre seu hotel</span>
+    </a>
   </nav>
 
   <div class="navbar__user-actions">

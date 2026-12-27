@@ -1,26 +1,20 @@
 .register-card {
-  background: var(--bg-color-card, #ffffff);
-  padding: 2rem 1.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
   width: 100%;
-  max-width: 480px;
-  text-align: center;
+  max-width: 31rem;
+  background: var(--color-surface);
 }
-
 .card-header {
   margin-bottom: 2rem;
 
   h1 {
-    font-size: clamp(1.75rem, 6vw, 2.15rem);
-    font-weight: 700;
+    font: 400 clamp(2rem, 5vw, 3.1rem) / 1.05 var(--font-display);
+    letter-spacing: -0.045em;
     margin: 0 0 0.5rem 0;
     color: var(--text-main, #1f2937);
   }
 
   p {
-    color: var(--text-secondary, #71717a);
+    color: var(--text-secondary, #53645e);
     font-size: 0.95rem;
     margin: 0;
   }
@@ -54,7 +48,7 @@
 
 .btn-social {
   background: transparent;
-  border: 1px solid var(--border-color, #d4d4d8);
+  border: 1px solid var(--border-color, #c7d3cc);
   color: var(--text-main, #1f2937);
   position: relative;
 
@@ -78,7 +72,7 @@
   &:after {
     content: '';
     flex: 1;
-    border-bottom: 1px solid var(--border-color, #e4e4e7);
+    border-bottom: 1px solid var(--border-color, #e0e7e1);
   }
 
   .separator-text {
@@ -87,7 +81,7 @@
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.5px;
-    background: var(--bg-color-card, #ffffff);
+    background: var(--color-surface);
   }
 }
 
@@ -133,11 +127,11 @@
 .form-control {
   width: 100%;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--border-color, #e4e4e7);
+  border: 1px solid var(--border-color, #e0e7e1);
   border-radius: var(--radius-md);
   font-size: 1rem;
   color: var(--text-main, #1f2937);
-  background: var(--bg-color-card, #ffffff);
+  background: var(--color-surface);
   transition: border-color 0.2s;
 
   &::placeholder {
@@ -146,8 +140,8 @@
 
   &:focus {
     outline: none;
-    border-color: var(--primary-color, #8c0e2c);
-    box-shadow: 0 0 0 3px rgba(140, 14, 44, 0.12);
+    border-color: var(--primary-color, #174c42);
+    box-shadow: 0 0 0 3px rgba(23, 76, 66, 0.12);
   }
 }
 
@@ -163,7 +157,7 @@
     border: none;
     padding: 0.5rem;
     cursor: pointer;
-    color: var(--text-secondary, #71717a);
+    color: var(--text-secondary, #53645e);
 
     &:hover {
       color: var(--text-main, #1f2937);
@@ -208,11 +202,11 @@
 }
 
 .card-footer {
-  color: var(--text-secondary, #71717a);
+  color: var(--text-secondary, #53645e);
   font-size: 0.9rem;
 
   .login-link {
-    color: #8c0e2c;
+    color: #174c42;
     text-decoration: none;
     font-weight: 600;
 

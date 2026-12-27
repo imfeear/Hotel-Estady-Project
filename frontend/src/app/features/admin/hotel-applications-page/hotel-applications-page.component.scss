@@ -165,7 +165,7 @@ dd {
 .danger {
   border: 1px solid #efb8c4;
   color: var(--color-danger);
-  background: #fff5f6;
+  background: var(--color-surface-subtle);
 }
 .ghost {
   border: 1px solid var(--color-border);
@@ -176,7 +176,7 @@ dd {
   margin-top: 1rem;
   padding: 1rem;
   border-radius: 0.7rem;
-  background: #fff5f6;
+  background: var(--color-surface-subtle);
 }
 .reject {
   display: grid;

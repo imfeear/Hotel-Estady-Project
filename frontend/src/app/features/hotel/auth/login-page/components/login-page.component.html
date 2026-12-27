@@ -1,25 +1,18 @@
-<div class="login-page-container">
-  <header class="page-header">
-    <a class="logo-container" href="/home" aria-label="Jala Hotéis — página inicial">
-      <fa-icon class="logo-icon" [icon]="faCompass"></fa-icon>
-      <span class="logo-text">Jala Hotéis</span>
+<div class="auth-page">
+  <header class="auth-page__header">
+    <a class="auth-page__brand" href="/home" aria-label="Estady — página inicial">
+      <span class="brand-mark" aria-hidden="true">e</span>
+      <span>Estady</span>
     </a>
+    <a class="auth-page__back" href="/home">Voltar ao início <span aria-hidden="true">↗</span></a>
   </header>
 
-  <main class="page-content">
-    <app-login-card></app-login-card>
+  <main class="auth-page__layout">
+    <div class="auth-page__scenery" aria-hidden="true"></div>
+    <app-login-card class="auth-page__form"></app-login-card>
   </main>
 
-  <footer class="page-footer">
-    <div class="footer-left">
-      <p class="company-name">Jala Hotéis</p>
-      <p class="copyright">&copy; 2026 Jala Hotéis. Todos os direitos reservados.</p>
-    </div>
-    <div class="footer-right">
-      <a href="#" class="footer-link">Privacidade</a>
-      <a href="#" class="footer-link">Termos</a>
-      <a href="#" class="footer-link">Mapa do site</a>
-      <a href="#" class="footer-link">Sobre a empresa</a>
-    </div>
+  <footer class="auth-page__footer">
+    <span>&copy; 2026 <span class="company-name">Estady</span></span>
   </footer>
 </div>

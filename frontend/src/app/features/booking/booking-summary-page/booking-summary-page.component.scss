@@ -27,7 +27,7 @@
   p {
     max-width: 620px;
     margin: 10px auto 0;
-    color: #725a60;
+    color: var(--color-text-muted);
     line-height: 1.6;
   }
 }
@@ -102,7 +102,7 @@
 
 .card {
   padding: 20px;
-  border: 1px solid #f0e3e6;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
@@ -117,10 +117,10 @@
   grid-template-columns: 28px 1fr;
   gap: 14px;
   padding: 17px 0;
-  border-top: 1px solid #f1e8ea;
+  border-top: 1px solid var(--color-border);
 
   > fa-icon {
-    color: #8c0e2c;
+    color: #174c42;
   }
 
   div {
@@ -131,7 +131,7 @@
 
   span,
   small {
-    color: #75646a;
+    color: var(--color-text-muted);
   }
 
   span {
@@ -156,7 +156,7 @@
   }
 
   small {
-    color: #75646a;
+    color: var(--color-text-muted);
   }
 }
 
@@ -167,7 +167,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  color: #b20d3c;
+  color: var(--color-primary);
   background: #ffe3e9;
 }
 
@@ -222,10 +222,10 @@
 .primary-button {
   border: 0;
   color: white;
-  background: #b20d3c;
+  background: var(--color-primary);
 
   &:hover:not(:disabled) {
-    background: #8c0e2c;
+    background: #174c42;
   }
 
   &:disabled {
@@ -235,8 +235,8 @@
 }
 
 .secondary-button {
-  border: 1px solid #d9c8cd;
-  color: #8c0e2c;
+  border: 1px solid var(--color-border-strong);
+  color: #174c42;
   background: white;
 }
 
@@ -253,7 +253,7 @@
   display: flex;
   justify-content: center;
   gap: 8px;
-  color: #75646a;
+  color: var(--color-text-muted);
   font-size: 0.82rem;
 }
 
@@ -264,8 +264,8 @@
   padding: 12px;
   border: 1px solid #f0a8b8;
   border-radius: 10px;
-  color: #8c0e2c;
-  background: #fff0f3;
+  color: #174c42;
+  background: var(--color-primary-soft);
   line-height: 1.45;
 }
 
@@ -291,7 +291,7 @@
   }
 
   span {
-    color: #75646a;
+    color: var(--color-text-muted);
     font-size: 0.72rem;
     font-weight: 700;
   }
@@ -301,7 +301,7 @@
   text-align: center;
 
   > fa-icon {
-    color: #b20d3c;
+    color: var(--color-primary);
     font-size: 2.5rem;
   }
 }
@@ -312,12 +312,12 @@
   text-align: center;
 
   > fa-icon {
-    color: #b20d3c;
+    color: var(--color-primary);
     font-size: 3rem;
   }
 
   p {
-    color: #75646a;
+    color: var(--color-text-muted);
   }
 }
 

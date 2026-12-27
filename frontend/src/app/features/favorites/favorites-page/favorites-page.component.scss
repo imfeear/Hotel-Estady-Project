@@ -158,7 +158,7 @@
   height: 68px;
   border-radius: 50%;
   color: var(--color-primary);
-  background: #fff0f3;
+  background: var(--color-primary-soft);
   font-size: 1.6rem;
 
   &--loading fa-icon {

@@ -27,6 +27,6 @@ describe('LoginPageComponent', () => {
 
   it('should render the company footer', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.company-name')?.textContent).toContain('Jala Hotéis');
+    expect(compiled.querySelector('.company-name')?.textContent).toContain('Estady');
   });
 });

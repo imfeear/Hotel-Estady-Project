@@ -23,7 +23,7 @@
   }
 
   .admin-subtitle {
-    color: #71717a;
+    color: #53645e;
     font-size: 1rem;
     margin: 0;
   }
@@ -92,14 +92,14 @@
     }
     p {
       font-size: 0.9rem;
-      color: #71717a;
+      color: #53645e;
       margin: 0;
     }
   }
 
   &__icon {
     font-size: 2rem;
-    color: #8c0e2c;
+    color: #174c42;
   }
 
   &__controls {
@@ -110,7 +110,7 @@
 
     .code-input {
       padding: 0.8rem 1rem;
-      border: 1px solid #d4d4d8;
+      border: 1px solid #c7d3cc;
       border-radius: 8px;
       font-size: 0.95rem;
       font-weight: 600;
@@ -121,7 +121,7 @@
       transition: border-color 0.2s;
 
       &:focus {
-        border-color: #8c0e2c;
+        border-color: #174c42;
       }
     }
 
@@ -142,7 +142,7 @@
         }
       }
       &--checkout {
-        background: #71717a;
+        background: #53645e;
         &:hover {
           background: #52525b;
         }
@@ -169,7 +169,7 @@
     background: #fafafa;
     padding: 1rem 1.5rem;
     font-size: 0.85rem;
-    color: #71717a;
+    color: #53645e;
     font-weight: 600;
     text-transform: uppercase;
     border-bottom: 1px solid #ebebeb;
@@ -227,7 +227,7 @@
     color: #52525b;
     &:hover {
       background: #f4f4f5;
-      border-color: #d4d4d8;
+      border-color: #c7d3cc;
     }
   }
   &--delete {
@@ -243,12 +243,12 @@
 .loading-state {
   text-align: center;
   padding: 4rem 2rem;
-  color: #71717a;
+  color: #53645e;
 }
 
 .empty-state__icon {
   font-size: 3rem;
-  color: #d4d4d8;
+  color: #c7d3cc;
   margin-bottom: 1rem;
   display: block;
 }

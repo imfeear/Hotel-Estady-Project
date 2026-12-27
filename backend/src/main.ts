@@ -70,7 +70,7 @@ async function bootstrap() {
   );
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('JALA Hotéis API')
+    .setTitle('Estady API')
     .setDescription('API REST do projeto Capstone de Programação 5')
     .setVersion('1.0')
     .addBearerAuth()

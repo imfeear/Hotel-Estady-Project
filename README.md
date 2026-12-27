@@ -1,4 +1,4 @@
-# JALA Hotéis
+# Estady
 
 Aplicação web de reserva e gerenciamento de hotéis. O projeto reúne um frontend
 Angular, uma API REST em NestJS e um banco de dados MongoDB, com todo o ambiente

@@ -19,7 +19,7 @@
 }
 
 .history-heading > span {
-  color: #8c0e2c;
+  color: #174c42;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -33,7 +33,7 @@
 
 .history-heading p {
   margin: 0;
-  color: #725a60;
+  color: var(--color-text-muted);
 }
 
 .reservation-list {
@@ -43,7 +43,7 @@
 
 .reservation-card,
 .state-card {
-  border: 1px solid #f0e3e6;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
@@ -59,7 +59,7 @@
   align-items: center;
   gap: 20px;
   padding: 22px 26px;
-  border-bottom: 1px solid #f1e8ea;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .reservation-card__header > div {
@@ -69,7 +69,7 @@
 }
 
 .reservation-code {
-  color: #75646a;
+  color: var(--color-text-muted);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -114,7 +114,7 @@
 }
 
 .detail-item > fa-icon {
-  color: #8c0e2c;
+  color: #174c42;
   margin-top: 2px;
 }
 
@@ -126,7 +126,7 @@
 }
 
 .detail-item span {
-  color: #75646a;
+  color: var(--color-text-muted);
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -138,7 +138,7 @@
 }
 
 .detail-item--price strong {
-  color: #8c0e2c;
+  color: #174c42;
   font-size: 1.05rem;
 }
 
@@ -148,7 +148,7 @@
   align-items: center;
   gap: 24px;
   padding: 18px 26px;
-  background: #fffafb;
+  background: var(--color-surface);
 }
 
 .cancellation-policy {
@@ -184,18 +184,18 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  border: 1px solid #d9c8cd;
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   padding: 12px 18px;
-  color: #6f0b23;
+  color: #103b33;
   background: white;
   font-weight: 750;
   text-decoration: none;
   white-space: nowrap;
 }
 .details-button:hover {
-  border-color: #8c0e2c;
-  background: #fff1f4;
+  border-color: #174c42;
+  background: #e9f1eb;
 }
 
 .cancel-button,
@@ -211,15 +211,15 @@
 }
 
 .cancel-button {
-  border: 1px solid #b20d3c;
-  color: #b20d3c;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
   background: white;
   white-space: nowrap;
 }
 
 .cancel-button:hover:not(:disabled) {
   color: white;
-  background: #b20d3c;
+  background: var(--color-primary);
 }
 
 .cancel-button:disabled {
@@ -231,12 +231,12 @@
 .primary-button {
   border: 0;
   color: white;
-  background: #b20d3c;
+  background: var(--color-primary);
 }
 
 .secondary-button {
-  border: 1px solid #d9c8cd;
-  color: #8c0e2c;
+  border: 1px solid var(--color-border-strong);
+  color: #174c42;
   background: white;
 }
 
@@ -247,7 +247,7 @@
   gap: 9px;
   border: 0;
   color: white;
-  background: #b20d3c;
+  background: var(--color-primary);
 }
 
 .danger-button:disabled,
@@ -273,8 +273,8 @@
 
 .feedback--error {
   border: 1px solid #f0a8b8;
-  color: #8c0e2c;
-  background: #fff0f3;
+  color: #174c42;
+  background: var(--color-primary-soft);
 }
 
 .state-card {
@@ -283,7 +283,7 @@
 }
 
 .state-card > fa-icon {
-  color: #8c0e2c;
+  color: #174c42;
   font-size: 2.8rem;
 }
 
@@ -292,11 +292,11 @@
 }
 
 .state-card p {
-  color: #75646a;
+  color: var(--color-text-muted);
 }
 
 .state-card__error-icon {
-  color: #b20d3c;
+  color: var(--color-primary);
 }
 
 .modal-backdrop {
@@ -325,7 +325,7 @@
   height: 54px;
   margin: 0 auto;
   border-radius: 50%;
-  color: #b20d3c;
+  color: var(--color-primary);
   background: #ffe3e9;
   font-size: 1.3rem;
 }
@@ -413,5 +413,5 @@
 
 .status-badge--finished {
   color: #3f3f46;
-  background: #e4e4e7;
+  background: #e0e7e1;
 }

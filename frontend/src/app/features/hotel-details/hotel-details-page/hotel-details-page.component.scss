@@ -34,7 +34,7 @@
     margin-right: 0.5rem;
   }
   &__superhost {
-    color: #71717a;
+    color: #53645e;
     margin-right: 0.5rem;
   }
   &__location {
@@ -176,8 +176,8 @@
     &--empty {
       display: grid;
       place-items: center;
-      background: #e4e4e7;
-      color: #71717a;
+      background: #e0e7e1;
+      color: #53645e;
     }
   }
 
@@ -202,7 +202,7 @@
       margin-bottom: 0.2rem;
     }
     p {
-      color: #71717a;
+      color: #53645e;
       font-size: 0.9rem;
       margin: 0;
     }
@@ -247,7 +247,7 @@
   }
 
   &-subtitle {
-    color: #71717a;
+    color: #53645e;
     font-size: 0.9rem;
     margin-bottom: 1.5rem;
   }
@@ -313,7 +313,7 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1.2rem;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #e0e7e1;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -325,7 +325,7 @@
     input[type='checkbox'] {
       width: 1.2rem;
       height: 1.2rem;
-      accent-color: #8c0e2c;
+      accent-color: #174c42;
       cursor: pointer;
     }
   }
@@ -339,7 +339,7 @@
     display: inline-block;
     margin-bottom: 0.5rem;
     padding: 0.25rem 0.6rem;
-    background-color: #8c0e2c;
+    background-color: #174c42;
     color: white;
     font-size: 0.75rem;
     font-weight: 700;
@@ -357,7 +357,7 @@
 
   &__desc {
     font-size: 0.9rem;
-    color: #71717a;
+    color: #53645e;
     margin-bottom: 0.8rem;
     line-height: 1.4;
   }
@@ -374,7 +374,7 @@
   &__price {
     width: 100%;
     font-size: 0.9rem;
-    color: #71717a;
+    color: #53645e;
     text-align: right;
     white-space: nowrap;
 
@@ -386,14 +386,14 @@
   }
 
   &--suggested {
-    border-color: #8c0e2c;
-    background-color: #fffafb;
+    border-color: #174c42;
+    background-color: var(--color-surface);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(140, 14, 44, 0.08);
+    box-shadow: 0 4px 12px rgba(23, 76, 66, 0.08);
   }
   /* Estado Selecionado que a Pessoa 3 vai ativar */
   &--selected {
-    border-color: #8c0e2c;
+    border-color: #174c42;
     background-color: #fff1f2;
     transform: translateY(0);
     box-shadow: none;
@@ -504,7 +504,7 @@
 
   /* Estado Selecionado (Prioridade visual sobre o sugerido) */
   &--selected {
-    border-color: #8c0e2c;
+    border-color: #174c42;
     background-color: #fff1f2;
     /* Ao selecionar, o card sugerido perde o brilho dourado e adota a marca de "Feito" */
   }

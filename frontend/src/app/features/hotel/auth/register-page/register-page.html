@@ -1,40 +1,18 @@
-<div class="page-container">
-  <header class="page-header">
-    <a class="logo-container" href="/home" aria-label="Jala Hotéis — página inicial">
-      <fa-icon class="logo-icon" [icon]="faCompass"></fa-icon>
-      <span class="logo-text">Jala Hotéis</span>
+<div class="auth-page">
+  <header class="auth-page__header">
+    <a class="auth-page__brand" href="/home" aria-label="Estady — página inicial">
+      <span class="brand-mark" aria-hidden="true">e</span>
+      <span>Estady</span>
     </a>
+    <a class="auth-page__back" href="/home">Voltar ao início <span aria-hidden="true">↗</span></a>
   </header>
 
-  <main class="page-content">
-    <app-register-card></app-register-card>
+  <main class="auth-page__layout">
+    <div class="auth-page__scenery" aria-hidden="true"></div>
+    <app-register-card class="auth-page__form"></app-register-card>
   </main>
 
-  <footer class="page-footer">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <h2 class="company-name">Jala Hotéis</h2>
-        <p class="company-slogan">
-          Experiências cuidadosamente selecionadas para o explorador moderno.<br />Descobrir sem
-          esforço.
-        </p>
-      </div>
-      <div class="footer-links">
-        <a href="#" class="footer-link">Privacidade</a>
-        <a href="#" class="footer-link">Termos</a>
-        <a href="#" class="footer-link">Mapa do site</a>
-        <a href="#" class="footer-link">Sobre a empresa</a>
-      </div>
-    </div>
-
-    <div class="footer-divider"></div>
-
-    <div class="footer-bottom">
-      <p class="copyright">&copy; 2026 Jala Hotéis. Todos os direitos reservados.</p>
-      <div class="footer-icons">
-        <a href="#" aria-label="Idioma"><fa-icon [icon]="faGlobe"></fa-icon></a>
-        <a href="#" aria-label="Compartilhar"><fa-icon [icon]="faShareNodes"></fa-icon></a>
-      </div>
-    </div>
+  <footer class="auth-page__footer">
+    <span>&copy; 2026 <span class="company-name">Estady</span></span>
   </footer>
 </div>

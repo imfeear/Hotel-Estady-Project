@@ -9,7 +9,7 @@
 
 .hotel-card:focus-visible {
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 3px rgba(140, 14, 44, 0.22);
+  box-shadow: 0 0 0 3px rgba(23, 76, 66, 0.22);
 }
 
 .hotel-card__promotions {
@@ -56,7 +56,7 @@
 
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 
-  color: #222222;
+  color: #182c28;
 
   font-size: 0.75rem;
   font-weight: 600;
@@ -131,7 +131,7 @@
 
   overflow: hidden;
 
-  color: #222222;
+  color: #182c28;
 
   font-size: 0.95rem;
   font-weight: 600;
@@ -147,7 +147,7 @@
 
   gap: 0.3rem;
 
-  color: #222222;
+  color: #182c28;
 
   font-weight: 500;
 }
@@ -166,7 +166,7 @@
 
   overflow: hidden;
 
-  color: #71717a;
+  color: #53645e;
 
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -175,7 +175,7 @@
 .hotel-card__price {
   margin: 0.3rem 0 0;
 
-  color: #222222;
+  color: #182c28;
 }
 
 .hotel-card__price-value {
